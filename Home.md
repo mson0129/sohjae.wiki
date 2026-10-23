@@ -8,17 +8,17 @@ Sohjae는 다른 웹 프로젝트에 임베딩하는 Rust/WebAssembly Markdown �
 
 | 페이지 | 내용 |
 | --- | --- |
-| [[시작하기|Getting-Started]] | 설치, 빌드, 실행, 데모 경로 |
-| [[편집기 사용법|Editor-Guide]] | 모드, 표 선택, 저장, 한글 입력 |
-| [[지원 문법|Markdown-Support]] | 기본·확장 문법과 지원 경계 |
-| [[임베딩 API|Embedding-API]] | 생성, 이벤트, 선택 좌표, 라이프사이클 |
-| [[설정|Configuration]] | 모드, 문법 노출, 첨부, 레이아웃 |
-| [[협업 통합|Collaboration]] | 복제본, 표 ID, WebRTC, 초안 충돌 |
-| [[아키텍처|Architecture]] | Rust/WASM과 브라우저 계층 |
-| [[검증 결과|Validation]] | GFM 전체 예제, 실제 두벌식, 모바일 범위 |
-| [[개발 및 기여|Development]] | 테스트, 패키징, 변경 원칙 |
-| [[문제 해결|Troubleshooting]] | 설치·실행·협업 관련 질문 |
-| [[남은 작업|Roadmap]] | 미완료 기능과 검증 범위 |
+| [시작하기](https://github.com/mson0129/sohjae/wiki/Getting-Started) | 설치, 빌드, 실행, 데모 경로 |
+| [편집기 사용법](https://github.com/mson0129/sohjae/wiki/Editor-Guide) | 모드, 표 선택, 저장, 한글 입력 |
+| [지원 문법](https://github.com/mson0129/sohjae/wiki/Markdown-Support) | 기본·확장 문법과 지원 경계 |
+| [임베딩 API](https://github.com/mson0129/sohjae/wiki/Embedding-API) | 생성, 이벤트, 선택 좌표, 라이프사이클 |
+| [설정](https://github.com/mson0129/sohjae/wiki/Configuration) | 모드, 문법 노출, 첨부, 레이아웃 |
+| [협업 통합](https://github.com/mson0129/sohjae/wiki/Collaboration) | 복제본, 표 ID, WebRTC, 초안 충돌 |
+| [아키텍처](https://github.com/mson0129/sohjae/wiki/Architecture) | Rust/WASM과 브라우저 계층 |
+| [검증 결과](https://github.com/mson0129/sohjae/wiki/Validation) | GFM 전체 예제, 실제 두벌식, 모바일 범위 |
+| [개발 및 기여](https://github.com/mson0129/sohjae/wiki/Development) | 테스트, 패키징, 변경 원칙 |
+| [문제 해결](https://github.com/mson0129/sohjae/wiki/Troubleshooting) | 설치·실행·협업 관련 질문 |
+| [남은 작업](https://github.com/mson0129/sohjae/wiki/Roadmap) | 미완료 기능과 검증 범위 |
 
 ## 현재 상태
 

@@ -28,4 +28,4 @@ Markdown 파일만 저장하면 협업 ID와 연산 기록은 복원되지 않�
 
 ## 모바일·한글 입력
 
-작은 화면에서는 툴바와 넓은 표를 각각 스크롤할 수 있습니다. 실제 검증은 macOS Firefox 두벌식과 데스크톱 viewport에 한정됩니다. 모바일 키보드와 다른 OS 입력기의 전체 동작은 [[검증 기록|Validation]]을 확인하세요.
+작은 화면에서는 툴바와 넓은 표를 각각 스크롤할 수 있습니다. 실제 검증은 macOS Firefox 두벌식과 데스크톱 viewport에 한정됩니다. 모바일 키보드와 다른 OS 입력기의 전체 동작은 [검증 기록](https://github.com/mson0129/sohjae/wiki/Validation)을 확인하세요.

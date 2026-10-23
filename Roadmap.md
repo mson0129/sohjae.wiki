@@ -16,4 +16,4 @@
 | 사용자 표시 | 상대 커서 좌표 기반 | presence·다른 참가자 커서 UI |
 | 성능·접근성 | 기본 검사·키보드 도구 | 증분 처리, 큰 문서·실기기 메모리, 스크린 리더 검증 |
 
-[[검증 기록|Validation]]과 [[협업 통합|Collaboration]]에서 제한과 재현 방법을 확인하세요.
+[검증 기록](https://github.com/mson0129/sohjae/wiki/Validation)과 [협업 통합](https://github.com/mson0129/sohjae/wiki/Collaboration)에서 제한과 재현 방법을 확인하세요.
