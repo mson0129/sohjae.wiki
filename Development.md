@@ -37,3 +37,7 @@ sh scripts/package.sh
 ## 변경 시 주의점
 
 선택 좌표는 UTF-8 바이트이며 JavaScript 문자열의 UTF-16 인덱스와 다릅니다. 협업 본문·셀·투영 Markdown의 좌표도 서로 구분합니다. 공유 편집에서 상대 앵커·자기 연산 undo·IME 중 DOM 보존을 유지하세요. 큰 문서에 대한 성능 보장은 아직 없습니다.
+
+## 독립 SDK와 회귀 검사
+
+`sh scripts/package.sh`는 editor와 renderer SDK를 갱신합니다. `sh scripts/package_renderer.sh`는 뷰어 전용 SDK만 만듭니다. `cargo run --offline --release --example benchmark_incremental`은 네이티브 문단 캐시 미세 측정이며 WASM 전달과 브라우저 레이아웃은 포함하지 않습니다. 현재 검사 집계와 명령은 [검증](Validation)을 참고하세요.

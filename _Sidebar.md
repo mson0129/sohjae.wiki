@@ -12,3 +12,8 @@
 - [개발 및 기여](https://github.com/mson0129/sohjae/wiki/Development)
 - [문제 해결](https://github.com/mson0129/sohjae/wiki/Troubleshooting)
 - [남은 작업](https://github.com/mson0129/sohjae/wiki/Roadmap)
+
+- [독립 렌더러](https://github.com/mson0129/sohjae/wiki/Renderer)
+- [GFM 구현·검증](https://github.com/mson0129/sohjae/wiki/GFM-Conformance)
+- [GFM 정책 검토](https://github.com/mson0129/sohjae/wiki/GFM-Policy-Review)
+- [편집 보강](https://github.com/mson0129/sohjae/wiki/Editor-Hardening)
