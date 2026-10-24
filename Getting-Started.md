@@ -14,7 +14,7 @@ sh scripts/build.sh
 python3 scripts/serve.py --port 8080
 ```
 
-빌드는 포맷·Rust 테스트·Clippy·WASM release·GFM 기존 통과 항목의 회귀 검사를 실행합니다. 기존 GFM 불일치 87개가 모두 해결되었다는 의미는 아닙니다. 생성되는 `web/sohjae_core.wasm`은 Git 추적 대상이 아니므로 처음 실행할 때 빌드가 필요합니다.
+빌드는 포맷·Rust 테스트·Clippy·WASM release·GFM 기존 통과 항목의 회귀 검사를 실행합니다. 기존 GFM 불일치 87개가 모두 해결되었다는 의미는 아닙니다. 생성되는 `web/sohjae_editor.wasm`은 Git 추적 대상이 아니므로 처음 실행할 때 빌드가 필요합니다.
 
 ## 실행 화면
 
@@ -35,4 +35,8 @@ python3 scripts/serve.py --port 8080
 
 ## 뷰어 전용 SDK
 
-`sh scripts/package_renderer.sh`는 `dist/sohjae-renderer-0.1.0.tgz`를 만듭니다. `renderer.js`, `renderer.css`, `sohjae_renderer.wasm`을 배포하며 편집기 WASM을 요구하지 않습니다. [독립 렌더러 API](Renderer)를 참고하세요. 데모 경로는 `/renderer.html`입니다.
+`sh scripts/package_renderer.sh`는 `dist/sohjae-renderer-0.1.0.tgz`를 만듭니다. `renderer.js`, `renderer.css`, `sohjae_render.wasm`을 배포하며 편집기 WASM을 요구하지 않습니다. [독립 렌더러 API](Renderer)를 참고하세요. 데모 경로는 `/renderer.html`입니다.
+
+## 간편 생성자와 예제
+
+[빠른 시작](Quick-Start)에서 `new Sohjae`, `plugins: ['collaboration']`, `new SeojaeRenderer` 사용법을 확인할 수 있습니다. `examples/sohjae_renderer`, `examples/sohjae_editor`, `examples/sohjae_collaborator`는 각각 실행 가능한 index.html과 WASM을 포함합니다.

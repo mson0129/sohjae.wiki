@@ -34,19 +34,16 @@ Rust의 `Editor`가 원문 문서, 안정적인 줄 노드 ID, UTF-8 선택, rev
 
 메뉴 복귀 선택·범위·스크롤은 인스턴스 메모리에 보관한다. 열린 동안 직접 범위 편집이 발생하면 해당 위치를 매핑한다. 다른 문서를 불러오면 메뉴를 취소하고 이전 선택을 사용하지 않는다. 첨부 비동기 작업은 revision으로 오래된 결과를 거절한다.
 
-WASM은 생성기가 없는 ABI v1과 선형 메모리를 사용한다. 버퍼 소유권·명령·오류는 [API 문서](https://github.com/mson0129/sohjae/wiki/Embedding-API)에 기록한다. `core.js`는 호출 후 출력 메모리를 즉시 복사하며 memory growth 전의 view를 재사용하지 않는다.
+WASM은 생성기가 없는 ABI v1과 선형 메모리를 사용한다. 버퍼 소유권·명령·오류는 [API 문서](Embedding-API)에 기록한다. `core.js`는 호출 후 출력 메모리를 즉시 복사하며 memory growth 전의 view를 재사용하지 않는다.
 
 ## 협업 v2 전환 (2026-10-23)
 
-이 문서의 기존 `editor.rs`와 `web/editor.js` 구조는 단일 사용자 프로토타입이다. 협업 문서 상태는 `src/collab`의 독립 CRDT 코어가 소유하고 `web/collab/core.js` 및 `webrtc.js`가 별도 ABI와 전송을 담당한다. 모델·undo·ID·표 좌표는 기존 구현과 다르므로 같은 revision 모델을 공유하지 않는다. [협업 설계](https://github.com/mson0129/sohjae/blob/main/docs/collaboration.md)와 [API](https://github.com/mson0129/sohjae/wiki/Collaboration)에 새 구조와 UI 통합 경계를 기록했다.
+이 문서의 기존 `editor.rs`와 `web/editor.js` 구조는 단일 사용자 프로토타입이다. 협업 문서 상태는 `src/collab`의 독립 CRDT 코어가 소유하고 `web/collab/core.js` 및 `webrtc.js`가 별도 ABI와 전송을 담당한다. 모델·undo·ID·표 좌표는 기존 구현과 다르므로 같은 revision 모델을 공유하지 않는다. [협업 설계](https://github.com/mson0129/sohjae/blob/main/docs/collaboration.md)와 [API](Collaboration)에 새 구조와 UI 통합 경계를 기록했다.
 
 ## 독립 렌더러 빌드
 
-뷰어 전용 feature renderer는 markdown/syntax/entities와 stateless renderer ABI만 포함한다. editor feature의 편집·협업 모듈은 컴파일하지 않는다. 기본 editor 빌드는 기존 ABI v1/v2 및 내장 렌더링을 유지하므로 추가 WASM 로딩이 필요 없다. 두 바이너리는 같은 파서 소스를 사용한다. 빌드·API·배포는 [독립 렌더러](https://github.com/mson0129/sohjae/wiki/Renderer)를 따른다.
+뷰어 전용 feature renderer는 markdown/syntax/entities와 stateless renderer ABI만 포함한다. editor feature의 편집·협업 모듈은 컴파일하지 않는다. editor는 단일 사용자 ABI v1과 내장 렌더링만 포함한다. collaborator는 별도 feature로 ABI v2·CRDT·표 투영을 빌드한다. 협업 사용 시에만 sohjae_collaborator.wasm을 추가 로드한다. 세 바이너리는 같은 파서 소스를 사용한다. 빌드·API·배포는 [독립 렌더러](Renderer)를 따른다.
 
 ## GFM 컨테이너와 인라인 패스
 
 markdown/containers.rs는 목록/인용문 접두사를 제거한 가상 입력과 원문 바이트 좌표 맵을 만들고 재귀적으로 의미 컨테이너를 출력한다. 참조 정의 수집을 렌더링보다 먼저 수행하며 문서 컨텍스트는 스레드별 RAII scope에서 해제한다. 컨테이너가 없는 문서는 원문 경로로 처리해 불필요한 바이트 맵을 만들지 않는다. markdown/inlines.rs는 delimiter run과 라벨/목적지/제목을 분석한다. 기존 parse의 flat block API와 원문 저장 모델은 편집·정규화·표 투영 호환성을 위해 유지한다. 전체 GFM AST 편집기나 완전한 증분 파서로 바뀐 것은 아니다.
-
-
-기준: [소스 커밋 0edd7b2](https://github.com/mson0129/sohjae/commit/0edd7b297ad362c4c681c00fb274fc035ea0cd1a).

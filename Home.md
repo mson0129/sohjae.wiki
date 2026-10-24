@@ -22,11 +22,11 @@ Sohjae는 다른 웹 프로젝트에 임베딩하는 Rust/WebAssembly Markdown �
 
 ## 현재 상태
 
-2026-10-24 기준 개발 버전입니다. Rust 92개, 브라우저 70개 테스트를 통과했습니다. GFM 672개 예제의 HTML 구조 비교는 **585개 일치·87개 불일치**이며 전체 GFM 적합성 완료 상태가 아닙니다.
+2026-10-25 기준 개발 버전입니다. Rust 93개 테스트와 간편 생성자·플러그인 계약 브라우저 테스트 20개를 통과했습니다. GFM 672개 예제의 HTML 구조 비교는 **585개 일치·87개 불일치**이며 전체 GFM 적합성 완료 상태가 아닙니다.
 
 macOS Firefox의 실제 두벌식 입력과 조합 중 원격 변경을 검증했습니다. 320~768px 반응형 검증은 수행했으나 모바일 실기기·가상 키보드와 실제 다중 기기 TURN relay 경로는 미검증입니다.
 
-[소스 코드](https://github.com/mson0129/sohjae) · [기준 커밋](https://github.com/mson0129/sohjae/tree/0edd7b297ad362c4c681c00fb274fc035ea0cd1a)
+[소스 코드](https://github.com/mson0129/sohjae) · [기준 커밋](https://github.com/mson0129/sohjae/tree/1b553b1fc71693fef68c84237b92f617518b73a0)
 
 Wiki는 사용 안내이며, 세부 구현 계약은 저장소의 코드·테스트·docs를 함께 확인하세요.
 
@@ -36,3 +36,9 @@ Wiki는 사용 안내이며, 세부 구현 계약은 저장소의 코드·테스
 - [GFM 구현·검증](GFM-Conformance) 및 [잔여 정책 검토](GFM-Policy-Review).
 - [편집 보강](Editor-Hardening): 문단 캐시·DOM 좌표 패치, 연속 입력 undo, 의미 보존 정규화, 접근성·정의 목록·코드 색상.
 - 표 핸들의 드래그/키보드 순서 이동과 공유 리치·원본 통합을 구현했습니다.
+
+## SDK API와 간편 통합
+
+- [빠른 시작](Quick-Start): 생성자, 선택적 협업 플러그인, div 렌더러.
+- [API 안정성](API-Stability), [단일 사용자 API](Single-User-API), [협업 프로토콜](Collaboration-Protocol).
+- 렌더러·편집기·협업 WASM을 별도 배포하며, 협업 플러그인을 선택한 경우에만 협업 런타임을 로드합니다.

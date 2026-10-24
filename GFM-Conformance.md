@@ -35,11 +35,11 @@
 | 원본 HTML 정책 또는 파싱 | 62 |
 | URL 허용 정책 | 5 |
 
-**진단 분류는 합격 판정을 바꾸지 않는다.** 이번 후속 수정은 526→585개 일치(59개 추가 해결), 146→87개 불일치다. 컨테이너·들여쓰기·구조 공백 진단은 모두 해결했고, 남은 블록 경계 2개는 Front Matter 확장이다. 남은 예제를 정책/확장 근거와 함께 [개별 검토 기록](https://github.com/mson0129/sohjae/wiki/GFM-Policy-Review)에 명시했다. HTML/URL 신호만으로 의도된 차이라고 자동 판정하지 않는다.
+**진단 분류는 합격 판정을 바꾸지 않는다.** 이번 후속 수정은 526→585개 일치(59개 추가 해결), 146→87개 불일치다. 컨테이너·들여쓰기·구조 공백 진단은 모두 해결했고, 남은 블록 경계 2개는 Front Matter 확장이다. 남은 예제를 정책/확장 근거와 함께 [개별 검토 기록](GFM-Policy-Review)에 명시했다. HTML/URL 신호만으로 의도된 차이라고 자동 판정하지 않는다.
 
-`tests/fixtures/gfm-classification-baseline.json`은 시작 시점의 265개 통과/407개 실패와 각 실패의 진단 분류를 고정한다. `docs/gfm-classification.json`은 해결/남음/회귀 ID와 남은 모든 예제의 원인·정책 신호·첫 구조 차이를 기록한다. `web/gfm-results.json`에는 672개 전체의 원문·기대 HTML·실제 HTML이 있다. `/gfm-audit.html`에서 결과·명세 영역·원인별 필터로 확인한다.
+`spec/gfm-classification-baseline.json`은 시작 시점의 265개 통과/407개 실패와 각 실패의 진단 분류를 고정한다. `docs/gfm-classification.json`은 해결/남음/회귀 ID와 남은 모든 예제의 원인·정책 신호·첫 구조 차이를 기록한다. `web/gfm-results.json`에는 672개 전체의 원문·기대 HTML·실제 HTML이 있다. `/gfm-audit.html`에서 결과·명세 영역·원인별 필터로 확인한다.
 
-비교 함수 canonical은 이번 보강에서 변경하지 않았다. 단순히 정책 차이로 재분류하거나 비교를 완화해 통과 수를 늘리지 않았다. fixture 원문과 파생 예제의 출처/CC BY-SA 4.0 표기는 tests/fixtures/NOTICE.md를 따른다.
+비교 함수 canonical은 이번 보강에서 변경하지 않았다. 단순히 정책 차이로 재분류하거나 비교를 완화해 통과 수를 늘리지 않았다. fixture 원문과 파생 예제의 출처/CC BY-SA 4.0 표기는 spec/NOTICE.md를 따른다.
 
 ## 편집·호환성
 
@@ -71,7 +71,4 @@ python3 scripts/serve.py --port 8080
 
 가상 탭 공백과 실제 원문 문자가 하나의 선형 data-text 범위를 공유하지 않게 분리했다. 브라우저에서 한글·이모지 커서 왕복과 교체·undo, 공유 원본 전파를 검사한다. HTML 블록 정규화 테스트의 입력 보정 근거는 정책 검토 문서에 기록했다.
 
-후속 편집 보강의 캐시/정규화/undo/접근성 검증은 [편집 보강 기록](https://github.com/mson0129/sohjae/wiki/Editor-Hardening)을 따른다. 정규화의 의미 보존과 멱등성 및 캐시의 원문 좌표 포함 출력 동등성도 같은 672개 입력으로 검사한다.
-
-
-기준: [소스 커밋 0edd7b2](https://github.com/mson0129/sohjae/commit/0edd7b297ad362c4c681c00fb274fc035ea0cd1a).
+후속 편집 보강의 캐시/정규화/undo/접근성 검증은 [편집 보강 기록](https://github.com/mson0129/sohjae/blob/main/docs/editor-hardening.md)을 따른다. 정규화의 의미 보존과 멱등성 및 캐시의 원문 좌표 포함 출력 동등성도 같은 672개 입력으로 검사한다.
