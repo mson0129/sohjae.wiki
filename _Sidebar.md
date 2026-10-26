@@ -15,7 +15,7 @@
 
 - [독립 렌더러](https://github.com/mson0129/sohjae/wiki/Renderer)
 - [GFM 구현·검증](https://github.com/mson0129/sohjae/wiki/GFM-Conformance)
-- [GFM 정책 검토](https://github.com/mson0129/sohjae/wiki/GFM-Policy-Review)
+- [GFM 정책 검토](https://github.com/mson0129/sohjae/wiki/확장-또는-정책상의-차이로-인한-GFM-예제와의-불일치-결과)
 - [편집 보강](https://github.com/mson0129/sohjae/wiki/Editor-Hardening)
 
 - [간편 시작](Quick-Start)
