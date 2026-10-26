@@ -41,3 +41,7 @@ sh scripts/package.sh
 ## 독립 SDK와 회귀 검사
 
 `sh scripts/package.sh`는 editor와 renderer SDK를 갱신합니다. `sh scripts/package_renderer.sh`는 뷰어 전용 SDK만 만듭니다. `cargo run --offline --release --example benchmark_incremental`은 네이티브 문단 캐시 미세 측정이며 WASM 전달과 브라우저 레이아웃은 포함하지 않습니다. 현재 검사 집계와 명령은 [검증](Validation)을 참고하세요.
+
+## 데모 자동 배포
+
+main 푸시 시 Pages 워크플로가 `node scripts/check_examples.mjs --packaged-only`로 저장소에 포함된 WASM·Base64 companion·ABI 경계를 검증한 뒤 examples/를 배포합니다. 로컬 전체 빌드에서는 기존 명령으로 web/의 새 빌드 결과와의 일치까지 검사합니다. 배포 CI는 로컬 빌드 산출물을 요구하지 않습니다.
