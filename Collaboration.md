@@ -195,3 +195,8 @@ ABI 실패는 session 변경을 되돌린 뒤 status=1을 반환한다. 이 보�
 ## Classic editor plugin
 
 With the optional collaboration overlay deployed beside the editor SDK, use `new Sohjae({ selector: '#editor', plugins: ['collaboration'], collaboration: { document_id } })`. Await `editor.ready`, then access `editor.collaboration.replica` or connect a host-created RTCDataChannel with `editor.collaboration.connect(channel, { authorize_peer })`. The host provides signaling and authentication. Omit creation options to create a new document, or provide an existing `replica` to retain host ownership. See [quick start](Quick-Start).
+
+### 데모 ICE 서버 설정
+
+
+협업 데모의 `STUN / TURN 설정`에서 RTCIceServer 배열(JSON)을 지정할 수 있다. 기본값은 `[{"urls":"stun:stun.l.google.com:19302"}]`이며 Google 공개 STUN에 연결한다. 네트워크가 직접 연결을 차단하면 운영자가 제공하는 TURN 서버의 urls·username·credential을 입력한다. 인증 정보는 브라우저 메모리의 설정란에만 두며 데모는 저장하지 않는다. SDK `connect_local_pair`의 기본 `ice_servers`는 기존처럼 빈 배열이다. ICE 실패/시간 초과 메시지에는 양쪽 ICE 상태가 포함된다.
