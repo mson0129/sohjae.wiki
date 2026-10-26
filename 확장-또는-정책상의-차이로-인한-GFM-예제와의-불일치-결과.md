@@ -24,13 +24,15 @@
 
 87개는 렌더러의 확장 또는 정책상 차이로 전체 GFM과의 차이가 있다.
 
-고정 GFM 0.29-gfm 예제의 기준 HTML과 `web/gfm-results.json`의 Sohjae HTML을 같은 브라우저·동일한 기본 스타일로 렌더링한 결과다. 이미지이므로 Wiki 자체의 HTML 정리 정책이 비교 결과를 바꾸지 않는다. 링크는 클릭하지 않았으며 스크립트 실행과 외부 리소스 로딩은 차단했다. 따라서 외부 이미지·리소스는 로드되지 않으며, 제품 테마의 시각 디자인 비교가 아니라 출력 내용과 구조의 비교다. 빈 결과도 그대로 표시한다. 각 항목에는 원문과 두 HTML 출력도 함께 기록한다.
+고정 GFM 0.29-gfm 예제의 기준 HTML과 `web/gfm-results.json`의 Sohjae HTML을 같은 브라우저·동일한 기본 스타일로 렌더링한 결과다. 이미지이므로 Wiki 자체의 HTML 정리 정책이 비교 결과를 바꾸지 않는다. 링크는 클릭하지 않았으며 스크립트 실행과 외부 리소스 로딩은 차단했다. 따라서 외부 이미지·리소스는 로드되지 않으며, 제품 테마의 시각 디자인 비교가 아니라 출력 내용과 구조의 비교다. 빈 결과도 그대로 표시한다. 각 항목에는 원문과 두 HTML 출력도 함께 기록한다. `section`·`span`, 원문 좌표 속성 등 편집기 보조 요소는 구조 비교에서 제외되며 아래 설명의 불일치 원인과 구분한다.
 
 출처: [cmark-gfm 공식 예제](https://github.com/github/cmark-gfm/blob/master/test/spec.txt), John MacFarlane 및 기여자. 예제와 이를 재현한 비교 결과는 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)을 따른다. 자세한 출처는 [NOTICE](https://github.com/mson0129/sohjae/blob/main/spec/NOTICE.md)를 참고한다.
 
 <a id="example-66"></a>
 
 ### 예제 66 · Setext headings
+
+**불일치 원인 — Front Matter 확장 우선순위:** 문서 시작의 `---`부터 다음 `---`까지를 Front Matter로 먼저 소비한다. GFM은 첫 줄을 수평선, `Foo`와 그 밑줄을 H2로 출력하지만, Sohjae는 이 부분을 본문에 표시하지 않고 `Bar` 제목과 `Baz` 문단부터 출력한다.
 
 | GFM 기준 렌더링 | Sohjae 렌더링 |
 | --- | --- |
@@ -69,6 +71,8 @@ Sohjae 출력 HTML
 
 ### 예제 68 · Setext headings
 
+**불일치 원인 — Front Matter 확장 우선순위:** 두 줄의 `---`를 빈 Front Matter의 시작·종료 구분자로 소비한다. GFM의 수평선 두 개와 달리 Sohjae 본문 출력은 비어 있다.
+
 | GFM 기준 렌더링 | Sohjae 렌더링 |
 | --- | --- |
 | ![GFM 예제 68 렌더링](https://raw.githubusercontent.com/wiki/mson0129/sohjae/assets/gfm-comparison/68-gfm.jpg) | ![Sohjae 예제 68 렌더링](https://raw.githubusercontent.com/wiki/mson0129/sohjae/assets/gfm-comparison/68-sohjae.jpg) |
@@ -99,6 +103,8 @@ Sohjae 출력 HTML
 <a id="example-118"></a>
 
 ### 예제 118 · HTML blocks
+
+**불일치 원인 — 기타 원본 HTML 제한:** 원문 HTML의 `table`·`tr`·`td`·`pre`를 허용하지 않아 전체를 문자 그대로 보존하는 raw 블록으로 표시한다. GFM의 HTML 표 구조 및 빈 줄 뒤 `_world_`의 강조 처리와 달라진다.
 
 | GFM 기준 렌더링 | Sohjae 렌더링 |
 | --- | --- |
@@ -145,6 +151,8 @@ _world_.
 <a id="example-119"></a>
 
 ### 예제 119 · HTML blocks
+
+**불일치 원인 — 기타 원본 HTML 제한:** 원문 HTML 표를 실제 표로 삽입하지 않고 태그를 포함한 텍스트 블록으로 표시한다. 표 뒤 `okay.` 문단은 별도로 유지된다.
 
 | GFM 기준 렌더링 | Sohjae 렌더링 |
 | --- | --- |
@@ -196,6 +204,8 @@ Sohjae 출력 HTML
 
 ### 예제 120 · HTML blocks
 
+**불일치 원인 — 기타 원본 HTML 제한:** 원문의 `div`·`foo`는 허용 태그가 아니다. GFM은 이 영역을 HTML 블록으로 보존하지만, Sohjae는 `div`를 텍스트 블록으로 표시하고 뒤의 `*hello*`를 강조로 파싱한다. `a`는 허용되므로 태그별 처리도 달라진다.
+
 | GFM 기준 렌더링 | Sohjae 렌더링 |
 | --- | --- |
 | ![GFM 예제 120 렌더링](https://raw.githubusercontent.com/wiki/mson0129/sohjae/assets/gfm-comparison/120-gfm.jpg) | ![Sohjae 예제 120 렌더링](https://raw.githubusercontent.com/wiki/mson0129/sohjae/assets/gfm-comparison/120-sohjae.jpg) |
@@ -230,6 +240,8 @@ Sohjae 출력 HTML
 
 ### 예제 121 · HTML blocks
 
+**불일치 원인 — 기타 원본 HTML 제한:** 닫는 `</div>`를 실행 가능한 HTML로 내보내지 않고 원문 텍스트로 표시한다. 그 뒤 `*foo*`도 GFM의 같은 HTML 블록 안의 리터럴 텍스트와 달리 Sohjae에서는 강조로 처리된다.
+
 | GFM 기준 렌더링 | Sohjae 렌더링 |
 | --- | --- |
 | ![GFM 예제 121 렌더링](https://raw.githubusercontent.com/wiki/mson0129/sohjae/assets/gfm-comparison/121-gfm.jpg) | ![Sohjae 예제 121 렌더링](https://raw.githubusercontent.com/wiki/mson0129/sohjae/assets/gfm-comparison/121-sohjae.jpg) |
@@ -260,6 +272,8 @@ Sohjae 출력 HTML
 <a id="example-122"></a>
 
 ### 예제 122 · HTML blocks
+
+**불일치 원인 — 기타 원본 HTML 제한:** 대문자 `DIV`도 소문자 `div`와 동일하게 허용 대상에서 제외한다. Sohjae는 전체 블록을 텍스트로 보존하므로 GFM이 빈 줄 뒤에 생성하는 `Markdown` 강조 문단도 생성하지 않는다.
 
 | GFM 기준 렌더링 | Sohjae 렌더링 |
 | --- | --- |
@@ -300,6 +314,8 @@ Sohjae 출력 HTML
 
 ### 예제 123 · HTML blocks
 
+**불일치 원인 — 기타 원본 HTML 제한:** 속성이 여러 줄에 걸친 원본 `div`도 허용하지 않는다. GFM의 HTML 요소 대신 `id`·`class`와 줄바꿈까지 포함한 원문을 표시한다.
+
 | GFM 기준 렌더링 | Sohjae 렌더링 |
 | --- | --- |
 | ![GFM 예제 123 렌더링](https://raw.githubusercontent.com/wiki/mson0129/sohjae/assets/gfm-comparison/123-gfm.jpg) | ![Sohjae 예제 123 렌더링](https://raw.githubusercontent.com/wiki/mson0129/sohjae/assets/gfm-comparison/123-sohjae.jpg) |
@@ -334,6 +350,8 @@ Sohjae 출력 HTML
 <a id="example-124"></a>
 
 ### 예제 124 · HTML blocks
+
+**불일치 원인 — 기타 원본 HTML 제한:** `class` 값 안에 줄바꿈이 있는 `div`도 원본 HTML 허용 목록 밖이다. GFM이 유지하는 HTML 요소를 Sohjae는 태그 문자열로 표시한다.
 
 | GFM 기준 렌더링 | Sohjae 렌더링 |
 | --- | --- |
@@ -370,6 +388,8 @@ Sohjae 출력 HTML
 
 ### 예제 125 · HTML blocks
 
+**불일치 원인 — 기타 원본 HTML 제한:** 닫히지 않은 원본 `div`를 HTML 블록으로 이어 붙이지 않는다. `div` 자체는 텍스트로 표시하고 뒤의 `*foo*`·`*bar*`를 일반 Markdown 강조 문단으로 처리하므로 블록 경계도 달라진다.
+
 | GFM 기준 렌더링 | Sohjae 렌더링 |
 | --- | --- |
 | ![GFM 예제 125 렌더링](https://raw.githubusercontent.com/wiki/mson0129/sohjae/assets/gfm-comparison/125-gfm.jpg) | ![Sohjae 예제 125 렌더링](https://raw.githubusercontent.com/wiki/mson0129/sohjae/assets/gfm-comparison/125-sohjae.jpg) |
@@ -404,6 +424,8 @@ Sohjae 출력 HTML
 
 ### 예제 126 · HTML blocks
 
+**불일치 원인 — 기타 원본 HTML 제한:** 완성되지 않은 `<div id="foo"`를 원본 HTML 블록으로 통과시키지 않는다. Sohjae는 이를 문단 텍스트로 표시하고 다음 줄의 `*hi*`를 강조로 처리한다.
+
 | GFM 기준 렌더링 | Sohjae 렌더링 |
 | --- | --- |
 | ![GFM 예제 126 렌더링](https://raw.githubusercontent.com/wiki/mson0129/sohjae/assets/gfm-comparison/126-gfm.jpg) | ![Sohjae 예제 126 렌더링](https://raw.githubusercontent.com/wiki/mson0129/sohjae/assets/gfm-comparison/126-sohjae.jpg) |
@@ -435,6 +457,8 @@ Sohjae 출력 HTML
 <a id="example-127"></a>
 
 ### 예제 127 · HTML blocks
+
+**불일치 원인 — 기타 원본 HTML 제한:** 완성되지 않은 `<div class`를 GFM처럼 HTML 블록 시작으로 유지하지 않고 문단 텍스트로 보존한다. 화면에서 비슷해 보여도 원본 HTML 노드와 텍스트 노드의 구조가 다르다.
 
 | GFM 기준 렌더링 | Sohjae 렌더링 |
 | --- | --- |
@@ -468,6 +492,8 @@ Sohjae 출력 HTML
 
 ### 예제 128 · HTML blocks
 
+**불일치 원인 — 기타 원본 HTML 제한:** 잘못된 속성 모양의 `<div *???-&&&-<---`를 HTML 블록으로 통과시키지 않는다. Sohjae에서는 해당 원문이 텍스트이며 다음 줄 `*foo*`는 강조로 해석된다.
+
 | GFM 기준 렌더링 | Sohjae 렌더링 |
 | --- | --- |
 | ![GFM 예제 128 렌더링](https://raw.githubusercontent.com/wiki/mson0129/sohjae/assets/gfm-comparison/128-gfm.jpg) | ![Sohjae 예제 128 렌더링](https://raw.githubusercontent.com/wiki/mson0129/sohjae/assets/gfm-comparison/128-sohjae.jpg) |
@@ -500,6 +526,8 @@ Sohjae 출력 HTML
 
 ### 예제 129 · HTML blocks
 
+**불일치 원인 — 기타 원본 HTML 제한:** 바깥 `div`가 허용되지 않아 안쪽 `a`까지 포함한 전체 원문을 텍스트 블록으로 보존한다. 따라서 GFM이 유지하는 `div`·링크 요소를 생성하지 않는다.
+
 | GFM 기준 렌더링 | Sohjae 렌더링 |
 | --- | --- |
 | ![GFM 예제 129 렌더링](https://raw.githubusercontent.com/wiki/mson0129/sohjae/assets/gfm-comparison/129-gfm.jpg) | ![Sohjae 예제 129 렌더링](https://raw.githubusercontent.com/wiki/mson0129/sohjae/assets/gfm-comparison/129-sohjae.jpg) |
@@ -528,6 +556,8 @@ Sohjae 출력 HTML
 <a id="example-130"></a>
 
 ### 예제 130 · HTML blocks
+
+**불일치 원인 — 기타 원본 HTML 제한:** 원본 HTML의 `table`·`tr`·`td`를 허용하지 않는다. GFM의 표 노드 대신 태그와 `foo`를 포함한 원문 텍스트를 표시한다. Markdown 표 문법의 지원 여부와는 별개다.
 
 | GFM 기준 렌더링 | Sohjae 렌더링 |
 | --- | --- |
@@ -563,6 +593,8 @@ foo
 <a id="example-131"></a>
 
 ### 예제 131 · HTML blocks
+
+**불일치 원인 — 기타 원본 HTML 제한:** `<div></div>`를 원문 텍스트 블록으로 끝내고 다음 펜스를 코드 블록으로 해석한다. GFM은 빈 줄 전까지 펜스까지 HTML 블록에 포함하므로 코드 블록을 만들지 않는다.
 
 | GFM 기준 렌더링 | Sohjae 렌더링 |
 | --- | --- |
@@ -600,6 +632,8 @@ Sohjae 출력 HTML
 
 ### 예제 132 · HTML blocks
 
+**불일치 원인 — 원본 a 속성 허용 목록:** 원본 HTML의 `a`는 `name` 속성만 허용하므로 `href="foo"`를 제거한다. GFM은 해당 속성을 유지하지만 Sohjae는 목적지 없는 `a`를 출력한다. Markdown 문법으로 작성한 링크의 `href` 지원과는 별개의 정책이다.
+
 | GFM 기준 렌더링 | Sohjae 렌더링 |
 | --- | --- |
 | ![GFM 예제 132 렌더링](https://raw.githubusercontent.com/wiki/mson0129/sohjae/assets/gfm-comparison/132-gfm.jpg) | ![Sohjae 예제 132 렌더링](https://raw.githubusercontent.com/wiki/mson0129/sohjae/assets/gfm-comparison/132-sohjae.jpg) |
@@ -636,6 +670,8 @@ Sohjae 출력 HTML
 
 ### 예제 133 · HTML blocks
 
+**불일치 원인 — 기타 원본 HTML 제한:** 사용자 정의 `Warning` 태그는 허용 목록 밖이다. Sohjae는 시작·종료 태그와 `*bar*`를 텍스트로 보존하며 HTML 요소로 출력하지 않는다.
+
 | GFM 기준 렌더링 | Sohjae 렌더링 |
 | --- | --- |
 | ![GFM 예제 133 렌더링](https://raw.githubusercontent.com/wiki/mson0129/sohjae/assets/gfm-comparison/133-gfm.jpg) | ![Sohjae 예제 133 렌더링](https://raw.githubusercontent.com/wiki/mson0129/sohjae/assets/gfm-comparison/133-sohjae.jpg) |
@@ -670,6 +706,8 @@ Sohjae 출력 HTML
 <a id="example-134"></a>
 
 ### 예제 134 · HTML blocks
+
+**불일치 원인 — 기타 원본 HTML 제한:** 원본 HTML의 `i`와 `class`를 그대로 삽입하지 않는다. GFM의 HTML 요소 대신 `*bar*`까지 포함한 원문 블록을 표시한다. Markdown 강조 문법의 지원과는 별개다.
 
 | GFM 기준 렌더링 | Sohjae 렌더링 |
 | --- | --- |
@@ -706,6 +744,8 @@ Sohjae 출력 HTML
 
 ### 예제 136 · HTML blocks
 
+**불일치 원인 — 기타 원본 HTML 제한:** 원본 `del` 태그는 허용 목록에 없다. Sohjae는 `del`과 내부 `*foo*`를 문자 그대로 표시하고 HTML 삭제선 요소를 생성하지 않는다. Markdown의 `~~취소선~~` 지원과는 별개다.
+
 | GFM 기준 렌더링 | Sohjae 렌더링 |
 | --- | --- |
 | ![GFM 예제 136 렌더링](https://raw.githubusercontent.com/wiki/mson0129/sohjae/assets/gfm-comparison/136-gfm.jpg) | ![Sohjae 예제 136 렌더링](https://raw.githubusercontent.com/wiki/mson0129/sohjae/assets/gfm-comparison/136-sohjae.jpg) |
@@ -740,6 +780,8 @@ Sohjae 출력 HTML
 <a id="example-137"></a>
 
 ### 예제 137 · HTML blocks
+
+**불일치 원인 — 기타 원본 HTML 제한:** 원본 `del` 블록 전체를 텍스트로 보존한다. GFM은 빈 줄 안의 `*foo*`를 강조 문단으로 만들지만 Sohjae의 보존 블록 내부에서는 Markdown을 다시 파싱하지 않는다.
 
 | GFM 기준 렌더링 | Sohjae 렌더링 |
 | --- | --- |
@@ -780,6 +822,8 @@ Sohjae 출력 HTML
 
 ### 예제 138 · HTML blocks
 
+**불일치 원인 — 기타 원본 HTML 제한:** 원본 `del` 태그가 들어 있는 줄을 보존 블록으로 표시한다. GFM의 삭제선 요소 안의 강조와 달리, Sohjae에서는 `<del>*foo*</del>` 자체가 표시된다.
+
 | GFM 기준 렌더링 | Sohjae 렌더링 |
 | --- | --- |
 | ![GFM 예제 138 렌더링](https://raw.githubusercontent.com/wiki/mson0129/sohjae/assets/gfm-comparison/138-gfm.jpg) | ![Sohjae 예제 138 렌더링](https://raw.githubusercontent.com/wiki/mson0129/sohjae/assets/gfm-comparison/138-sohjae.jpg) |
@@ -808,6 +852,8 @@ Sohjae 출력 HTML
 <a id="example-139"></a>
 
 ### 예제 139 · HTML blocks
+
+**불일치 원인 — 기타 원본 HTML 제한:** 원본 `pre`·`code` 요소를 허용하지 않아 `language` 속성과 코드 내용을 포함한 전체 HTML을 텍스트로 보존한다. 뒤의 `okay`는 별도 문단으로 처리한다. Markdown 코드 블록과 구분되는 정책이다.
 
 | GFM 기준 렌더링 | Sohjae 렌더링 |
 | --- | --- |
@@ -855,6 +901,8 @@ main = print $ parseTags tags
 
 ### 예제 140 · HTML blocks
 
+**불일치 원인 — 기타 원본 HTML 제한:** 원본 `script`를 실행 가능한 HTML로 삽입하지 않는다. GFM 기준 HTML에 남는 스크립트 태그와 내용을 Sohjae는 원문 텍스트로 표시하고, 뒤 `okay`는 문단으로 처리한다.
+
 | GFM 기준 렌더링 | Sohjae 렌더링 |
 | --- | --- |
 | ![GFM 예제 140 렌더링](https://raw.githubusercontent.com/wiki/mson0129/sohjae/assets/gfm-comparison/140-gfm.jpg) | ![Sohjae 예제 140 렌더링](https://raw.githubusercontent.com/wiki/mson0129/sohjae/assets/gfm-comparison/140-sohjae.jpg) |
@@ -897,6 +945,8 @@ document.getElementById(&amp;quot;demo&amp;quot;).innerHTML = &amp;quot;Hello Ja
 <a id="example-141"></a>
 
 ### 예제 141 · HTML blocks
+
+**불일치 원인 — 기타 원본 HTML 제한:** 여러 줄의 원본 `style` 선언을 CSS 요소로 삽입하지 않는다. Sohjae에서는 선언과 CSS가 문단·보존 블록 등으로 표시되어, GFM의 단일 style 블록과 요소 구조·빈 줄 처리도 다르다.
 
 | GFM 기준 렌더링 | Sohjae 렌더링 |
 | --- | --- |
@@ -941,6 +991,8 @@ Sohjae 출력 HTML
 
 ### 예제 142 · HTML blocks
 
+**불일치 원인 — 기타 원본 HTML 제한:** 닫히지 않은 여러 줄 `style`을 GFM처럼 HTML 블록으로 유지하지 않는다. 태그 원문과 뒤의 `foo`가 일반 텍스트 문단으로 표시된다.
+
 | GFM 기준 렌더링 | Sohjae 렌더링 |
 | --- | --- |
 | ![GFM 예제 142 렌더링](https://raw.githubusercontent.com/wiki/mson0129/sohjae/assets/gfm-comparison/142-gfm.jpg) | ![Sohjae 예제 142 렌더링](https://raw.githubusercontent.com/wiki/mson0129/sohjae/assets/gfm-comparison/142-sohjae.jpg) |
@@ -977,6 +1029,8 @@ Sohjae 출력 HTML
 
 ### 예제 143 · HTML blocks
 
+**불일치 원인 — 기타 원본 HTML 제한:** 인용문 안에서도 원본 `div`는 허용하지 않는다. 인용문 자체는 유지하지만 `div`는 텍스트 블록으로 표시하므로 GFM의 인용문 내부 HTML 구조와 다르다.
+
 | GFM 기준 렌더링 | Sohjae 렌더링 |
 | --- | --- |
 | ![GFM 예제 143 렌더링](https://raw.githubusercontent.com/wiki/mson0129/sohjae/assets/gfm-comparison/143-gfm.jpg) | ![Sohjae 예제 143 렌더링](https://raw.githubusercontent.com/wiki/mson0129/sohjae/assets/gfm-comparison/143-sohjae.jpg) |
@@ -1012,6 +1066,8 @@ Sohjae 출력 HTML
 <a id="example-144"></a>
 
 ### 예제 144 · HTML blocks
+
+**불일치 원인 — 기타 원본 HTML 제한:** 목록 항목 안의 원본 `div`를 HTML 노드 대신 태그 문자열로 표시한다. 두 목록 항목은 유지되지만 첫 항목의 내부 구조가 GFM과 다르다.
 
 | GFM 기준 렌더링 | Sohjae 렌더링 |
 | --- | --- |
@@ -1050,6 +1106,8 @@ Sohjae 출력 HTML
 
 ### 예제 145 · HTML blocks
 
+**불일치 원인 — 기타 원본 HTML 제한:** 원본 `style`을 CSS로 적용하지 않고 태그와 스타일 문자열을 표시한다. 다음 줄 `*foo*`의 강조 문단은 별도로 처리된다.
+
 | GFM 기준 렌더링 | Sohjae 렌더링 |
 | --- | --- |
 | ![GFM 예제 145 렌더링](https://raw.githubusercontent.com/wiki/mson0129/sohjae/assets/gfm-comparison/145-gfm.jpg) | ![Sohjae 예제 145 렌더링](https://raw.githubusercontent.com/wiki/mson0129/sohjae/assets/gfm-comparison/145-sohjae.jpg) |
@@ -1080,6 +1138,8 @@ Sohjae 출력 HTML
 <a id="example-146"></a>
 
 ### 예제 146 · HTML blocks
+
+**불일치 원인 — 주석 제거:** 읽기 출력에서 HTML 주석을 제거한다. GFM은 주석 및 바로 뒤 `*bar*`를 HTML 블록에 남기지만, Sohjae는 주석을 제거한 뒤 `bar`와 `baz`를 강조로 처리하므로 주변 파싱 결과도 달라진다.
 
 | GFM 기준 렌더링 | Sohjae 렌더링 |
 | --- | --- |
@@ -1112,6 +1172,8 @@ Sohjae 출력 HTML
 <a id="example-147"></a>
 
 ### 예제 147 · HTML blocks
+
+**불일치 원인 — 기타 원본 HTML 제한:** 원본 `script` 및 종료 태그 뒤 같은 줄의 텍스트를 실행 가능한 HTML로 출력하지 않고 보존 블록에 표시한다. GFM이 원본 HTML로 유지하는 영역과 출력 노드 종류가 다르다.
 
 | GFM 기준 렌더링 | Sohjae 렌더링 |
 | --- | --- |
@@ -1147,6 +1209,8 @@ foo
 <a id="example-149"></a>
 
 ### 예제 149 · HTML blocks
+
+**불일치 원인 — 기타 원본 HTML 제한:** `<?php … ?>` 처리 명령을 원본 HTML 블록으로 통과시키지 않고 텍스트로 표시한다. 빈 줄과 들여쓰기도 일반 Markdown 경계로 처리되어 GFM의 단일 처리 명령 블록과 구조가 달라진다.
 
 | GFM 기준 렌더링 | Sohjae 렌더링 |
 | --- | --- |
@@ -1188,6 +1252,8 @@ Sohjae 출력 HTML
 
 ### 예제 150 · HTML blocks
 
+**불일치 원인 — 기타 원본 HTML 제한:** `<!DOCTYPE html>` 문서 선언을 본문에 적용되는 HTML 선언으로 내보내지 않고 문단 안의 텍스트로 표시한다.
+
 | GFM 기준 렌더링 | Sohjae 렌더링 |
 | --- | --- |
 | ![GFM 예제 150 렌더링](https://raw.githubusercontent.com/wiki/mson0129/sohjae/assets/gfm-comparison/150-gfm.jpg) | ![Sohjae 예제 150 렌더링](https://raw.githubusercontent.com/wiki/mson0129/sohjae/assets/gfm-comparison/150-sohjae.jpg) |
@@ -1216,6 +1282,8 @@ Sohjae 출력 HTML
 <a id="example-151"></a>
 
 ### 예제 151 · HTML blocks
+
+**불일치 원인 — 기타 원본 HTML 제한:** CDATA 선언을 원본 HTML 블록으로 통과시키지 않는다. 선언과 내용이 텍스트로 표시되고, 내부 빈 줄·들여쓰기가 일반 Markdown으로 처리되어 문단·코드 블록 구조도 GFM과 달라진다.
 
 | GFM 기준 렌더링 | Sohjae 렌더링 |
 | --- | --- |
@@ -1278,6 +1346,8 @@ Sohjae 출력 HTML
 
 ### 예제 153 · HTML blocks
 
+**불일치 원인 — 기타 원본 HTML 제한:** 첫 번째 원본 `div`는 허용하지 않아 태그 문자열로 표시한다. 네 칸 들여쓴 두 번째 `div`는 코드 블록으로 처리하므로 GFM의 첫 HTML 요소와 차이가 생긴다.
+
 | GFM 기준 렌더링 | Sohjae 렌더링 |
 | --- | --- |
 | ![GFM 예제 153 렌더링](https://raw.githubusercontent.com/wiki/mson0129/sohjae/assets/gfm-comparison/153-gfm.jpg) | ![Sohjae 예제 153 렌더링](https://raw.githubusercontent.com/wiki/mson0129/sohjae/assets/gfm-comparison/153-sohjae.jpg) |
@@ -1311,6 +1381,8 @@ Sohjae 출력 HTML
 <a id="example-154"></a>
 
 ### 예제 154 · HTML blocks
+
+**불일치 원인 — 기타 원본 HTML 제한:** 일반 문단 뒤 `div` 블록을 HTML 요소로 삽입하지 않고 태그를 포함한 텍스트로 표시한다. 앞의 `Foo` 문단은 유지된다.
 
 | GFM 기준 렌더링 | Sohjae 렌더링 |
 | --- | --- |
@@ -1349,6 +1421,8 @@ bar
 
 ### 예제 155 · HTML blocks
 
+**불일치 원인 — 기타 원본 HTML 제한:** 닫힌 `div` 구간은 원문 텍스트 블록으로 끝낸 뒤 다음 `*foo*`를 강조로 파싱한다. GFM은 빈 줄이 없어 뒤 줄까지 HTML 블록에 유지하므로 별도의 강조를 만들지 않는다.
+
 | GFM 기준 렌더링 | Sohjae 렌더링 |
 | --- | --- |
 | ![GFM 예제 155 렌더링](https://raw.githubusercontent.com/wiki/mson0129/sohjae/assets/gfm-comparison/155-gfm.jpg) | ![Sohjae 예제 155 렌더링](https://raw.githubusercontent.com/wiki/mson0129/sohjae/assets/gfm-comparison/155-sohjae.jpg) |
@@ -1386,6 +1460,8 @@ bar
 
 ### 예제 156 · HTML blocks
 
+**불일치 원인 — 원본 a 속성 허용 목록:** 원본 HTML의 `a`는 `name` 속성만 허용하므로 `href="bar"`를 제거한다. GFM은 해당 속성을 유지하지만 Sohjae는 목적지 없는 `a`를 출력한다. Markdown 문법으로 작성한 링크의 `href` 지원과는 별개의 정책이다.
+
 | GFM 기준 렌더링 | Sohjae 렌더링 |
 | --- | --- |
 | ![GFM 예제 156 렌더링](https://raw.githubusercontent.com/wiki/mson0129/sohjae/assets/gfm-comparison/156-gfm.jpg) | ![Sohjae 예제 156 렌더링](https://raw.githubusercontent.com/wiki/mson0129/sohjae/assets/gfm-comparison/156-sohjae.jpg) |
@@ -1420,6 +1496,8 @@ Sohjae 출력 HTML
 <a id="example-157"></a>
 
 ### 예제 157 · HTML blocks
+
+**불일치 원인 — 기타 원본 HTML 제한:** 빈 줄이 있어도 원본 `div` 전체를 텍스트 보존 블록으로 처리한다. GFM의 HTML 컨테이너 안에 생성되는 강조 문단 대신 `*Emphasized*` 구문 자체가 표시된다.
 
 | GFM 기준 렌더링 | Sohjae 렌더링 |
 | --- | --- |
@@ -1460,6 +1538,8 @@ Sohjae 출력 HTML
 
 ### 예제 158 · HTML blocks
 
+**불일치 원인 — 기타 원본 HTML 제한:** 원본 `div` 요소를 생성하지 않고 태그와 내부 텍스트를 그대로 표시한다. GFM도 이 입력의 내부 별표를 리터럴로 남기지만, HTML 컨테이너와 텍스트 보존 블록이라는 구조 차이가 있다.
+
 | GFM 기준 렌더링 | Sohjae 렌더링 |
 | --- | --- |
 | ![GFM 예제 158 렌더링](https://raw.githubusercontent.com/wiki/mson0129/sohjae/assets/gfm-comparison/158-gfm.jpg) | ![Sohjae 예제 158 렌더링](https://raw.githubusercontent.com/wiki/mson0129/sohjae/assets/gfm-comparison/158-sohjae.jpg) |
@@ -1494,6 +1574,8 @@ Sohjae 출력 HTML
 <a id="example-159"></a>
 
 ### 예제 159 · HTML blocks
+
+**불일치 원인 — 기타 원본 HTML 제한:** 빈 줄을 포함한 HTML 표 전체를 텍스트로 보존한다. GFM이 생성하는 `table`·`tr`·`td` 요소를 Sohjae는 생성하지 않는다.
 
 | GFM 기준 렌더링 | Sohjae 렌더링 |
 | --- | --- |
@@ -1549,6 +1631,8 @@ Hi
 <a id="example-160"></a>
 
 ### 예제 160 · HTML blocks
+
+**불일치 원인 — 기타 원본 HTML 제한:** 원본 HTML 표 전체를 보존 블록으로 처리한다. GFM에서는 들여쓴 `td` 부분이 코드 블록으로 나뉘지만 Sohjae에서는 그 내부를 다시 Markdown으로 파싱하지 않아 구조도 달라진다.
 
 | GFM 기준 렌더링 | Sohjae 렌더링 |
 | --- | --- |
@@ -1606,6 +1690,8 @@ Sohjae 출력 HTML
 
 ### 예제 170 · Link reference definitions
 
+**불일치 원인 — 기타 원본 HTML 제한:** 유효한 참조 정의가 아닌 이 입력에서 GFM은 `<bar>`를 원본 HTML 태그로 유지한다. Sohjae는 허용되지 않은 `bar` 태그를 텍스트로 표시한다. 링크 정의를 지원하지 않아서 생긴 차이는 아니다.
+
 | GFM 기준 렌더링 | Sohjae 렌더링 |
 | --- | --- |
 | ![GFM 예제 170 렌더링](https://raw.githubusercontent.com/wiki/mson0129/sohjae/assets/gfm-comparison/170-gfm.jpg) | ![Sohjae 예제 170 렌더링](https://raw.githubusercontent.com/wiki/mson0129/sohjae/assets/gfm-comparison/170-sohjae.jpg) |
@@ -1638,6 +1724,8 @@ Sohjae 출력 HTML
 
 ### 예제 171 · Link reference definitions
 
+**불일치 원인 — URL 허용 목록:** 참조 목적지에 남는 역슬래시를 URL 정책이 거부한다. GFM은 역슬래시를 `%5C`로 인코딩해 링크를 만들지만 Sohjae는 해당 참조를 링크로 사용하지 않아 `[foo]`가 텍스트로 남는다.
+
 | GFM 기준 렌더링 | Sohjae 렌더링 |
 | --- | --- |
 | ![GFM 예제 171 렌더링](https://raw.githubusercontent.com/wiki/mson0129/sohjae/assets/gfm-comparison/171-gfm.jpg) | ![Sohjae 예제 171 렌더링](https://raw.githubusercontent.com/wiki/mson0129/sohjae/assets/gfm-comparison/171-sohjae.jpg) |
@@ -1669,6 +1757,8 @@ Sohjae 출력 HTML
 
 ### 예제 316 · Backslash escapes
 
+**불일치 원인 — URL 허용 목록:** 자동 링크 목적지에 포함된 역슬래시를 허용하지 않는다. GFM은 `%5C`로 인코딩해 링크를 생성하지만 Sohjae는 링크를 생성하지 않고 일반 인라인 텍스트로 처리한다.
+
 | GFM 기준 렌더링 | Sohjae 렌더링 |
 | --- | --- |
 | ![GFM 예제 316 렌더링](https://raw.githubusercontent.com/wiki/mson0129/sohjae/assets/gfm-comparison/316-gfm.jpg) | ![Sohjae 예제 316 렌더링](https://raw.githubusercontent.com/wiki/mson0129/sohjae/assets/gfm-comparison/316-sohjae.jpg) |
@@ -1697,6 +1787,8 @@ Sohjae 출력 HTML
 <a id="example-317"></a>
 
 ### 예제 317 · Backslash escapes
+
+**불일치 원인 — URL 허용 목록:** 원본 `a`의 `href`를 제거하는 속성 허용 목록이 직접 적용된다. 또한 목적지의 역슬래시는 URL 정책에서도 허용하지 않는 값이다. GFM이 유지하는 href가 Sohjae 출력에는 없다.
 
 | GFM 기준 렌더링 | Sohjae 렌더링 |
 | --- | --- |
@@ -1728,6 +1820,8 @@ Sohjae 출력 HTML
 
 ### 예제 327 · Entity and numeric character references
 
+**불일치 원인 — 원본 a 속성 허용 목록:** 원본 HTML의 `a`는 `name` 속성만 허용하므로 엔티티를 포함한 `href="&ouml;&ouml;.html"`를 제거한다. GFM은 해당 속성을 유지하지만 Sohjae는 목적지 없는 `a`를 출력한다. Markdown 문법으로 작성한 링크의 `href` 지원과는 별개의 정책이다.
+
 | GFM 기준 렌더링 | Sohjae 렌더링 |
 | --- | --- |
 | ![GFM 예제 327 렌더링](https://raw.githubusercontent.com/wiki/mson0129/sohjae/assets/gfm-comparison/327-gfm.jpg) | ![Sohjae 예제 327 렌더링](https://raw.githubusercontent.com/wiki/mson0129/sohjae/assets/gfm-comparison/327-sohjae.jpg) |
@@ -1758,6 +1852,8 @@ Sohjae 출력 HTML
 
 ### 예제 354 · Code spans
 
+**불일치 원인 — 원본 a 속성 허용 목록:** 원본 HTML의 `a`는 `name` 속성만 허용하므로 백틱을 값으로 갖는 `href`를 제거한다. GFM은 해당 속성을 유지하지만 Sohjae는 목적지 없는 `a`를 출력한다. Markdown 문법으로 작성한 링크의 `href` 지원과는 별개의 정책이다.
+
 | GFM 기준 렌더링 | Sohjae 렌더링 |
 | --- | --- |
 | ![GFM 예제 354 렌더링](https://raw.githubusercontent.com/wiki/mson0129/sohjae/assets/gfm-comparison/354-gfm.jpg) | ![Sohjae 예제 354 렌더링](https://raw.githubusercontent.com/wiki/mson0129/sohjae/assets/gfm-comparison/354-sohjae.jpg) |
@@ -1786,6 +1882,8 @@ Sohjae 출력 HTML
 <a id="example-485"></a>
 
 ### 예제 485 · Emphasis and strong emphasis
+
+**불일치 원인 — 원본 a 속성 허용 목록:** 원본 HTML의 `a`는 `name` 속성만 허용하므로 별표 두 개를 값으로 갖는 `href`를 제거한다. GFM은 해당 속성을 유지하지만 Sohjae는 목적지 없는 `a`를 출력한다. Markdown 문법으로 작성한 링크의 `href` 지원과는 별개의 정책이다. 앞의 강조 구분자가 리터럴로 남는 점이 아니라 href 제거가 이 예제의 차이다.
 
 | GFM 기준 렌더링 | Sohjae 렌더링 |
 | --- | --- |
@@ -1816,6 +1914,8 @@ Sohjae 출력 HTML
 
 ### 예제 486 · Emphasis and strong emphasis
 
+**불일치 원인 — 원본 a 속성 허용 목록:** 원본 HTML의 `a`는 `name` 속성만 허용하므로 밑줄 두 개를 값으로 갖는 `href`를 제거한다. GFM은 해당 속성을 유지하지만 Sohjae는 목적지 없는 `a`를 출력한다. Markdown 문법으로 작성한 링크의 `href` 지원과는 별개의 정책이다. 앞의 강조 구분자가 리터럴로 남는 점이 아니라 href 제거가 이 예제의 차이다.
+
 | GFM 기준 렌더링 | Sohjae 렌더링 |
 | --- | --- |
 | ![GFM 예제 486 렌더링](https://raw.githubusercontent.com/wiki/mson0129/sohjae/assets/gfm-comparison/486-gfm.jpg) | ![Sohjae 예제 486 렌더링](https://raw.githubusercontent.com/wiki/mson0129/sohjae/assets/gfm-comparison/486-sohjae.jpg) |
@@ -1844,6 +1944,8 @@ Sohjae 출력 HTML
 <a id="example-500"></a>
 
 ### 예제 500 · Links
+
+**불일치 원인 — 기타 원본 HTML 제한:** 완성된 Markdown 링크가 아닌 구간에서 GFM은 여러 줄에 걸친 `<foo …>`를 원본 HTML로 유지한다. Sohjae는 이 태그를 허용하지 않아 문자열로 표시한다. 링크 구문 자체의 지원 여부가 아니라 남은 원본 HTML의 처리 차이다.
 
 | GFM 기준 렌더링 | Sohjae 렌더링 |
 | --- | --- |
@@ -1876,6 +1978,8 @@ Sohjae 출력 HTML
 <a id="example-503"></a>
 
 ### 예제 503 · Links
+
+**불일치 원인 — 기타 원본 HTML 제한:** 완성된 Markdown 링크가 아닌 구간에서 GFM은 유효한 태그로 읽힐 수 있는 `<b>`를 원본 HTML로 유지한다. Sohjae는 이 태그를 허용하지 않아 문자열로 표시한다. 링크 구문 자체의 지원 여부가 아니라 남은 원본 HTML의 처리 차이다.
 
 | GFM 기준 렌더링 | Sohjae 렌더링 |
 | --- | --- |
@@ -1912,6 +2016,8 @@ Sohjae 출력 HTML
 
 ### 예제 508 · Links
 
+**불일치 원인 — URL 허용 목록:** 이스케이프를 해제한 목적지 `foo):`의 첫 경로 부분에 콜론이 있고 허용된 scheme도 아니다. GFM은 이 상대 목적지를 링크로 허용하지만 Sohjae의 URL 정책은 거부한다.
+
 | GFM 기준 렌더링 | Sohjae 렌더링 |
 | --- | --- |
 | ![GFM 예제 508 렌더링](https://raw.githubusercontent.com/wiki/mson0129/sohjae/assets/gfm-comparison/508-gfm.jpg) | ![Sohjae 예제 508 렌더링](https://raw.githubusercontent.com/wiki/mson0129/sohjae/assets/gfm-comparison/508-sohjae.jpg) |
@@ -1940,6 +2046,8 @@ Sohjae 출력 HTML
 <a id="example-510"></a>
 
 ### 예제 510 · Links
+
+**불일치 원인 — URL 허용 목록:** 목적지의 역슬래시를 허용하지 않는다. GFM은 이를 `%5C`로 인코딩한 링크를 출력하지만 Sohjae는 Markdown 링크를 활성화하지 않고 원문을 텍스트로 표시한다.
 
 | GFM 기준 렌더링 | Sohjae 렌더링 |
 | --- | --- |
@@ -1970,6 +2078,8 @@ Sohjae 출력 HTML
 
 ### 예제 532 · Links
 
+**불일치 원인 — 기타 원본 HTML 제한:** 완성된 Markdown 링크가 아닌 구간에서 GFM은 속성 값에 링크처럼 보이는 문자열이 있는 `bar`를 원본 HTML로 유지한다. Sohjae는 이 태그를 허용하지 않아 문자열로 표시한다. 링크 구문 자체의 지원 여부가 아니라 남은 원본 HTML의 처리 차이다.
+
 | GFM 기준 렌더링 | Sohjae 렌더링 |
 | --- | --- |
 | ![GFM 예제 532 렌더링](https://raw.githubusercontent.com/wiki/mson0129/sohjae/assets/gfm-comparison/532-gfm.jpg) | ![Sohjae 예제 532 렌더링](https://raw.githubusercontent.com/wiki/mson0129/sohjae/assets/gfm-comparison/532-sohjae.jpg) |
@@ -1998,6 +2108,8 @@ Sohjae 출력 HTML
 <a id="example-544"></a>
 
 ### 예제 544 · Links
+
+**불일치 원인 — 기타 원본 HTML 제한:** 완성된 Markdown 링크가 아닌 구간에서 GFM은 속성 값에 참조 링크처럼 보이는 문자열이 있는 `bar`를 원본 HTML로 유지한다. Sohjae는 이 태그를 허용하지 않아 문자열로 표시한다. 링크 구문 자체의 지원 여부가 아니라 남은 원본 HTML의 처리 차이다.
 
 | GFM 기준 렌더링 | Sohjae 렌더링 |
 | --- | --- |
@@ -2030,6 +2142,8 @@ Sohjae 출력 HTML
 
 ### 예제 604 · Autolinks
 
+**불일치 원인 — URL 허용 목록:** GFM은 `irc:` scheme을 자동 링크로 허용한다. Sohjae의 일반 링크 scheme 허용 목록에는 `http:`·`https:`·`mailto:`만 있어 이 링크를 활성화하지 않는다.
+
 | GFM 기준 렌더링 | Sohjae 렌더링 |
 | --- | --- |
 | ![GFM 예제 604 렌더링](https://raw.githubusercontent.com/wiki/mson0129/sohjae/assets/gfm-comparison/604-gfm.jpg) | ![Sohjae 예제 604 렌더링](https://raw.githubusercontent.com/wiki/mson0129/sohjae/assets/gfm-comparison/604-sohjae.jpg) |
@@ -2058,6 +2172,8 @@ Sohjae 출력 HTML
 <a id="example-606"></a>
 
 ### 예제 606 · Autolinks
+
+**불일치 원인 — URL 허용 목록:** 문법상 가능한 사용자 정의 scheme `a+b+c:`를 GFM은 자동 링크로 허용한다. Sohjae의 scheme 허용 목록에는 없어 텍스트로 표시한다.
 
 | GFM 기준 렌더링 | Sohjae 렌더링 |
 | --- | --- |
@@ -2088,6 +2204,8 @@ Sohjae 출력 HTML
 
 ### 예제 607 · Autolinks
 
+**불일치 원인 — URL 허용 목록:** 사용자 정의 `made-up-scheme:`을 GFM은 자동 링크로 허용하지만 Sohjae의 URL 허용 목록은 거부하므로 링크가 생성되지 않는다.
+
 | GFM 기준 렌더링 | Sohjae 렌더링 |
 | --- | --- |
 | ![GFM 예제 607 렌더링](https://raw.githubusercontent.com/wiki/mson0129/sohjae/assets/gfm-comparison/607-gfm.jpg) | ![Sohjae 예제 607 렌더링](https://raw.githubusercontent.com/wiki/mson0129/sohjae/assets/gfm-comparison/607-sohjae.jpg) |
@@ -2116,6 +2234,8 @@ Sohjae 출력 HTML
 <a id="example-609"></a>
 
 ### 예제 609 · Autolinks
+
+**불일치 원인 — URL 허용 목록:** GFM은 `<localhost:5001/foo>`를 scheme이 있는 자동 링크로 해석한다. Sohjae는 첫 경로의 `localhost:`를 허용된 scheme으로 인정하지 않아 텍스트로 표시한다.
 
 | GFM 기준 렌더링 | Sohjae 렌더링 |
 | --- | --- |
@@ -2146,6 +2266,8 @@ Sohjae 출력 HTML
 
 ### 예제 610 · Autolinks
 
+**불일치 원인 — 확장 자동 링크 활성화:** 공백 때문에 GFM의 꺾쇠 자동 링크 문법에는 맞지 않아 기준 결과는 전체가 텍스트다. Sohjae는 별도로 켜진 일반 URL 자동 링크 확장으로 내부 `http://foo.bar/baz`만 링크로 만든다.
+
 | GFM 기준 렌더링 | Sohjae 렌더링 |
 | --- | --- |
 | ![GFM 예제 610 렌더링](https://raw.githubusercontent.com/wiki/mson0129/sohjae/assets/gfm-comparison/610-gfm.jpg) | ![Sohjae 예제 610 렌더링](https://raw.githubusercontent.com/wiki/mson0129/sohjae/assets/gfm-comparison/610-sohjae.jpg) |
@@ -2174,6 +2296,8 @@ Sohjae 출력 HTML
 <a id="example-611"></a>
 
 ### 예제 611 · Autolinks
+
+**불일치 원인 — URL 허용 목록:** 자동 링크 목적지에 역슬래시가 포함되어 URL 정책에 의해 거부된다. GFM은 이를 퍼센트 인코딩해 링크를 만들지만 Sohjae는 일반 인라인 텍스트로 처리한다.
 
 | GFM 기준 렌더링 | Sohjae 렌더링 |
 | --- | --- |
@@ -2204,6 +2328,8 @@ Sohjae 출력 HTML
 
 ### 예제 616 · Autolinks
 
+**불일치 원인 — 확장 자동 링크 활성화:** 꺾쇠 안의 앞뒤 공백 때문에 GFM 기준은 링크를 만들지 않는다. Sohjae에서는 일반 URL 자동 링크 확장이 내부 `http://foo.bar`를 인식하므로 꺾쇠·공백 사이에 링크가 생긴다.
+
 | GFM 기준 렌더링 | Sohjae 렌더링 |
 | --- | --- |
 | ![GFM 예제 616 렌더링](https://raw.githubusercontent.com/wiki/mson0129/sohjae/assets/gfm-comparison/616-gfm.jpg) | ![Sohjae 예제 616 렌더링](https://raw.githubusercontent.com/wiki/mson0129/sohjae/assets/gfm-comparison/616-sohjae.jpg) |
@@ -2232,6 +2358,8 @@ Sohjae 출력 HTML
 <a id="example-619"></a>
 
 ### 예제 619 · Autolinks
+
+**불일치 원인 — 확장 자동 링크 활성화:** 이 기본 자동 링크 예제의 GFM 기준 결과는 꺾쇠 없는 URL을 텍스트로 남긴다. Sohjae는 일반 URL 자동 링크 확장을 항상 적용하여 같은 문자열에 링크를 생성한다.
 
 | GFM 기준 렌더링 | Sohjae 렌더링 |
 | --- | --- |
@@ -2262,6 +2390,8 @@ Sohjae 출력 HTML
 
 ### 예제 620 · Autolinks
 
+**불일치 원인 — 확장 자동 링크 활성화:** 이 기본 자동 링크 예제의 GFM 기준 결과는 이메일을 텍스트로 남긴다. Sohjae는 확장 이메일 자동 링크가 켜져 있어 `mailto:foo@bar.example.com` 링크를 생성한다.
+
 | GFM 기준 렌더링 | Sohjae 렌더링 |
 | --- | --- |
 | ![GFM 예제 620 렌더링](https://raw.githubusercontent.com/wiki/mson0129/sohjae/assets/gfm-comparison/620-gfm.jpg) | ![Sohjae 예제 620 렌더링](https://raw.githubusercontent.com/wiki/mson0129/sohjae/assets/gfm-comparison/620-sohjae.jpg) |
@@ -2290,6 +2420,8 @@ Sohjae 출력 HTML
 <a id="example-621"></a>
 
 ### 예제 621 · Autolinks (extension)
+
+**불일치 원인 — www 링크 HTTPS 기본값:** `www.` 자동 링크의 기본 scheme을 HTTPS로 지정하는 정책이다. 이 예제의 단독 `www.commonmark.org`에서 GFM의 `http://` 대신 Sohjae는 `https://`를 사용한다. 텍스트와 링크 경계를 감싸는 `section`·`span`은 편집기 좌표용 보조 요소이며 불일치 판정에서는 제외된다.
 
 | GFM 기준 렌더링 | Sohjae 렌더링 |
 | --- | --- |
@@ -2320,6 +2452,8 @@ Sohjae 출력 HTML
 
 ### 예제 622 · Autolinks (extension)
 
+**불일치 원인 — www 링크 HTTPS 기본값:** `www.` 자동 링크의 기본 scheme을 HTTPS로 지정하는 정책이다. 이 예제의 문장 안의 `www.commonmark.org/help`에서 GFM의 `http://` 대신 Sohjae는 `https://`를 사용한다. 텍스트와 링크 경계를 감싸는 `section`·`span`은 편집기 좌표용 보조 요소이며 불일치 판정에서는 제외된다.
+
 | GFM 기준 렌더링 | Sohjae 렌더링 |
 | --- | --- |
 | ![GFM 예제 622 렌더링](https://raw.githubusercontent.com/wiki/mson0129/sohjae/assets/gfm-comparison/622-gfm.jpg) | ![Sohjae 예제 622 렌더링](https://raw.githubusercontent.com/wiki/mson0129/sohjae/assets/gfm-comparison/622-sohjae.jpg) |
@@ -2348,6 +2482,8 @@ Sohjae 출력 HTML
 <a id="example-623"></a>
 
 ### 예제 623 · Autolinks (extension)
+
+**불일치 원인 — www 링크 HTTPS 기본값:** `www.` 자동 링크의 기본 scheme을 HTTPS로 지정하는 정책이다. 이 예제의 두 문단의 도메인·경로 링크에서 GFM의 `http://` 대신 Sohjae는 `https://`를 사용한다. 텍스트와 링크 경계를 감싸는 `section`·`span`은 편집기 좌표용 보조 요소이며 불일치 판정에서는 제외된다.
 
 | GFM 기준 렌더링 | Sohjae 렌더링 |
 | --- | --- |
@@ -2380,6 +2516,8 @@ Sohjae 출력 HTML
 <a id="example-624"></a>
 
 ### 예제 624 · Autolinks (extension)
+
+**불일치 원인 — www 링크 HTTPS 기본값:** `www.` 자동 링크의 기본 scheme을 HTTPS로 지정하는 정책이다. 이 예제의 괄호가 섞인 검색 URL들에서 GFM의 `http://` 대신 Sohjae는 `https://`를 사용한다. 텍스트와 링크 경계를 감싸는 `section`·`span`은 편집기 좌표용 보조 요소이며 불일치 판정에서는 제외된다.
 
 | GFM 기준 렌더링 | Sohjae 렌더링 |
 | --- | --- |
@@ -2419,6 +2557,8 @@ Sohjae 출력 HTML
 
 ### 예제 625 · Autolinks (extension)
 
+**불일치 원인 — www 링크 HTTPS 기본값:** `www.` 자동 링크의 기본 scheme을 HTTPS로 지정하는 정책이다. 이 예제의 괄호와 `+ok`가 섞인 검색 URL에서 GFM의 `http://` 대신 Sohjae는 `https://`를 사용한다. 텍스트와 링크 경계를 감싸는 `section`·`span`은 편집기 좌표용 보조 요소이며 불일치 판정에서는 제외된다.
+
 | GFM 기준 렌더링 | Sohjae 렌더링 |
 | --- | --- |
 | ![GFM 예제 625 렌더링](https://raw.githubusercontent.com/wiki/mson0129/sohjae/assets/gfm-comparison/625-gfm.jpg) | ![Sohjae 예제 625 렌더링](https://raw.githubusercontent.com/wiki/mson0129/sohjae/assets/gfm-comparison/625-sohjae.jpg) |
@@ -2447,6 +2587,8 @@ Sohjae 출력 HTML
 <a id="example-626"></a>
 
 ### 예제 626 · Autolinks (extension)
+
+**불일치 원인 — www 링크 HTTPS 기본값:** `www.` 자동 링크의 기본 scheme을 HTTPS로 지정하는 정책이다. 이 예제의 쿼리의 앰퍼샌드·엔티티 모양을 포함한 URL들에서 GFM의 `http://` 대신 Sohjae는 `https://`를 사용한다. 텍스트와 링크 경계를 감싸는 `section`·`span`은 편집기 좌표용 보조 요소이며 불일치 판정에서는 제외된다.
 
 | GFM 기준 렌더링 | Sohjae 렌더링 |
 | --- | --- |
@@ -2480,6 +2622,8 @@ Sohjae 출력 HTML
 
 ### 예제 627 · Autolinks (extension)
 
+**불일치 원인 — www 링크 HTTPS 기본값:** `www.` 자동 링크의 기본 scheme을 HTTPS로 지정하는 정책이다. 이 예제의 `<` 앞에서 끝나는 `www.commonmark.org/he` 링크에서 GFM의 `http://` 대신 Sohjae는 `https://`를 사용한다. 텍스트와 링크 경계를 감싸는 `section`·`span`은 편집기 좌표용 보조 요소이며 불일치 판정에서는 제외된다.
+
 | GFM 기준 렌더링 | Sohjae 렌더링 |
 | --- | --- |
 | ![GFM 예제 627 렌더링](https://raw.githubusercontent.com/wiki/mson0129/sohjae/assets/gfm-comparison/627-gfm.jpg) | ![Sohjae 예제 627 렌더링](https://raw.githubusercontent.com/wiki/mson0129/sohjae/assets/gfm-comparison/627-sohjae.jpg) |
@@ -2508,6 +2652,8 @@ Sohjae 출력 HTML
 <a id="example-628"></a>
 
 ### 예제 628 · Autolinks (extension)
+
+**불일치 원인 — URL 허용 목록:** HTTP·HTTPS 자동 링크는 유지하지만 FTP는 일반 링크 scheme 허용 목록에 없다. GFM이 링크로 만드는 `ftp://foo.bar.baz`를 Sohjae는 텍스트로 남긴다.
 
 | GFM 기준 렌더링 | Sohjae 렌더링 |
 | --- | --- |
@@ -2544,6 +2690,8 @@ Sohjae 출력 HTML
 
 ### 예제 632 · Raw HTML
 
+**불일치 원인 — 기타 원본 HTML 제한:** `a`는 허용하지만 사용자 정의 `bab`·`c2c`는 허용하지 않는다. GFM의 중첩 HTML 태그 대신 Sohjae에서는 두 태그의 문자열이 표시된다.
+
 | GFM 기준 렌더링 | Sohjae 렌더링 |
 | --- | --- |
 | ![GFM 예제 632 렌더링](https://raw.githubusercontent.com/wiki/mson0129/sohjae/assets/gfm-comparison/632-gfm.jpg) | ![Sohjae 예제 632 렌더링](https://raw.githubusercontent.com/wiki/mson0129/sohjae/assets/gfm-comparison/632-sohjae.jpg) |
@@ -2573,6 +2721,8 @@ Sohjae 출력 HTML
 
 ### 예제 633 · Raw HTML
 
+**불일치 원인 — 기타 원본 HTML 제한:** `a`는 허용 목록에 있으나 `b2`는 없다. GFM이 원본 `<b2/>`를 유지하는 것과 달리 Sohjae는 이를 텍스트로 표시하며, 허용한 `a`의 시작 태그도 정규화한다.
+
 | GFM 기준 렌더링 | Sohjae 렌더링 |
 | --- | --- |
 | ![GFM 예제 633 렌더링](https://raw.githubusercontent.com/wiki/mson0129/sohjae/assets/gfm-comparison/633-gfm.jpg) | ![Sohjae 예제 633 렌더링](https://raw.githubusercontent.com/wiki/mson0129/sohjae/assets/gfm-comparison/633-sohjae.jpg) |
@@ -2601,6 +2751,8 @@ Sohjae 출력 HTML
 <a id="example-634"></a>
 
 ### 예제 634 · Raw HTML
+
+**불일치 원인 — 기타 원본 HTML 제한:** 여러 줄 속성을 포함한 `b2`는 사용자 정의 태그로 허용하지 않는다. GFM의 HTML 요소 대신 `<b2 …>` 원문을 표시하며 허용된 `a`와는 다르게 처리한다.
 
 | GFM 기준 렌더링 | Sohjae 렌더링 |
 | --- | --- |
@@ -2634,6 +2786,8 @@ Sohjae 출력 HTML
 
 ### 예제 636 · Raw HTML
 
+**불일치 원인 — 기타 원본 HTML 제한:** 사용자 정의 `responsive-image`는 허용 목록 밖이다. GFM이 원본 요소를 유지하는 것과 달리 Sohjae는 `src` 속성을 포함한 태그 전체를 텍스트로 표시한다.
+
 | GFM 기준 렌더링 | Sohjae 렌더링 |
 | --- | --- |
 | ![GFM 예제 636 렌더링](https://raw.githubusercontent.com/wiki/mson0129/sohjae/assets/gfm-comparison/636-gfm.jpg) | ![Sohjae 예제 636 렌더링](https://raw.githubusercontent.com/wiki/mson0129/sohjae/assets/gfm-comparison/636-sohjae.jpg) |
@@ -2663,6 +2817,8 @@ Sohjae 출력 HTML
 
 ### 예제 642 · Raw HTML
 
+**불일치 원인 — 기타 원본 HTML 제한:** 닫는 `a`는 허용하지만 닫는 사용자 정의 `foo`는 허용하지 않는다. GFM이 원본 닫는 태그로 유지하는 `</foo >`를 Sohjae는 텍스트로 표시한다.
+
 | GFM 기준 렌더링 | Sohjae 렌더링 |
 | --- | --- |
 | ![GFM 예제 642 렌더링](https://raw.githubusercontent.com/wiki/mson0129/sohjae/assets/gfm-comparison/642-gfm.jpg) | ![Sohjae 예제 642 렌더링](https://raw.githubusercontent.com/wiki/mson0129/sohjae/assets/gfm-comparison/642-sohjae.jpg) |
@@ -2691,6 +2847,8 @@ Sohjae 출력 HTML
 <a id="example-645"></a>
 
 ### 예제 645 · Raw HTML
+
+**불일치 원인 — 주석 제거:** 읽기 출력에서 HTML 주석을 제거한다. 이 예제의 짧은 종료 모양 `<!-->`·`<!--->` 주변에서는 주석 경계 처리도 달라진다. Sohjae는 뒤의 `foo -->`를 텍스트로 남기고 두 문단을 출력하며, 현재 비교기의 GFM 기준 트리는 한 문단으로 읽혀 문단 수가 다르다. 주석 노드의 존재만으로 판정된 차이는 아니다.
 
 | GFM 기준 렌더링 | Sohjae 렌더링 |
 | --- | --- |
@@ -2724,6 +2882,8 @@ Sohjae 출력 HTML
 
 ### 예제 646 · Raw HTML
 
+**불일치 원인 — 기타 원본 HTML 제한:** PHP 처리 명령 `<?php echo $a; ?>`를 HTML 처리 명령으로 내보내지 않고 문단 텍스트로 표시한다. GFM이 유지하는 원본 HTML 구문과 노드 종류가 다르다.
+
 | GFM 기준 렌더링 | Sohjae 렌더링 |
 | --- | --- |
 | ![GFM 예제 646 렌더링](https://raw.githubusercontent.com/wiki/mson0129/sohjae/assets/gfm-comparison/646-gfm.jpg) | ![Sohjae 예제 646 렌더링](https://raw.githubusercontent.com/wiki/mson0129/sohjae/assets/gfm-comparison/646-sohjae.jpg) |
@@ -2752,6 +2912,8 @@ Sohjae 출력 HTML
 <a id="example-647"></a>
 
 ### 예제 647 · Raw HTML
+
+**불일치 원인 — 기타 원본 HTML 제한:** `<!ELEMENT br EMPTY>` 선언을 원본 HTML로 유지하지 않고 문단 텍스트로 표시한다. GFM 기준에 남는 선언 노드와 차이가 있다.
 
 | GFM 기준 렌더링 | Sohjae 렌더링 |
 | --- | --- |
@@ -2782,6 +2944,8 @@ Sohjae 출력 HTML
 
 ### 예제 648 · Raw HTML
 
+**불일치 원인 — 기타 원본 HTML 제한:** CDATA 구문을 원본 HTML로 통과시키지 않고 괄호·기호를 포함한 텍스트로 표시한다. GFM의 원본 CDATA 출력과 HTML 구조가 다르다.
+
 | GFM 기준 렌더링 | Sohjae 렌더링 |
 | --- | --- |
 | ![GFM 예제 648 렌더링](https://raw.githubusercontent.com/wiki/mson0129/sohjae/assets/gfm-comparison/648-gfm.jpg) | ![Sohjae 예제 648 렌더링](https://raw.githubusercontent.com/wiki/mson0129/sohjae/assets/gfm-comparison/648-sohjae.jpg) |
@@ -2810,6 +2974,8 @@ Sohjae 출력 HTML
 <a id="example-649"></a>
 
 ### 예제 649 · Raw HTML
+
+**불일치 원인 — 원본 a 속성 허용 목록:** 원본 HTML의 `a`는 `name` 속성만 허용하므로 엔티티를 포함한 `href="&ouml;"`를 제거한다. GFM은 해당 속성을 유지하지만 Sohjae는 목적지 없는 `a`를 출력한다. Markdown 문법으로 작성한 링크의 `href` 지원과는 별개의 정책이다.
 
 | GFM 기준 렌더링 | Sohjae 렌더링 |
 | --- | --- |
@@ -2840,6 +3006,8 @@ Sohjae 출력 HTML
 
 ### 예제 650 · Raw HTML
 
+**불일치 원인 — 원본 a 속성 허용 목록:** 원본 HTML의 `a`는 `name` 속성만 허용하므로 역슬래시와 별표를 포함한 `href`를 제거한다. GFM은 해당 속성을 유지하지만 Sohjae는 목적지 없는 `a`를 출력한다. Markdown 문법으로 작성한 링크의 `href` 지원과는 별개의 정책이다.
+
 | GFM 기준 렌더링 | Sohjae 렌더링 |
 | --- | --- |
 | ![GFM 예제 650 렌더링](https://raw.githubusercontent.com/wiki/mson0129/sohjae/assets/gfm-comparison/650-gfm.jpg) | ![Sohjae 예제 650 렌더링](https://raw.githubusercontent.com/wiki/mson0129/sohjae/assets/gfm-comparison/650-sohjae.jpg) |
@@ -2868,6 +3036,8 @@ Sohjae 출력 HTML
 <a id="example-652"></a>
 
 ### 예제 652 · Disallowed Raw HTML (extension)
+
+**불일치 원인 — 기타 원본 HTML 제한:** GFM의 제한 HTML 확장은 `title`·`style`·`xmp` 등 일부 태그를 이스케이프하지만 다른 HTML 태그는 유지한다. Sohjae는 더 좁은 HTML 허용 목록을 사용하여 이 예제의 `strong`·`em`·`blockquote`까지 포함한 구간을 원문 보존 블록으로 표시한다.
 
 | GFM 기준 렌더링 | Sohjae 렌더링 |
 | --- | --- |
@@ -2907,6 +3077,8 @@ Sohjae 출력 HTML
 
 ### 예제 662 · Hard line breaks
 
+**불일치 원인 — 원본 a 속성 허용 목록:** 원본 HTML의 `a`는 `name` 속성만 허용하므로 두 공백과 줄바꿈을 포함한 `href`를 제거한다. GFM은 해당 속성을 유지하지만 Sohjae는 목적지 없는 `a`를 출력한다. Markdown 문법으로 작성한 링크의 `href` 지원과는 별개의 정책이다. 두 출력 모두 눈에 보이는 링크 텍스트가 없어 비교 이미지가 비어 보이지만 HTML 속성에는 차이가 있다.
+
 | GFM 기준 렌더링 | Sohjae 렌더링 |
 | --- | --- |
 | ![GFM 예제 662 렌더링](https://raw.githubusercontent.com/wiki/mson0129/sohjae/assets/gfm-comparison/662-gfm.jpg) | ![Sohjae 예제 662 렌더링](https://raw.githubusercontent.com/wiki/mson0129/sohjae/assets/gfm-comparison/662-sohjae.jpg) |
@@ -2935,6 +3107,8 @@ Sohjae 출력 HTML
 <a id="example-663"></a>
 
 ### 예제 663 · Hard line breaks
+
+**불일치 원인 — 원본 a 속성 허용 목록:** 원본 HTML의 `a`는 `name` 속성만 허용하므로 역슬래시와 줄바꿈을 포함한 `href`를 제거한다. GFM은 해당 속성을 유지하지만 Sohjae는 목적지 없는 `a`를 출력한다. Markdown 문법으로 작성한 링크의 `href` 지원과는 별개의 정책이다. 두 출력 모두 눈에 보이는 링크 텍스트가 없어 비교 이미지가 비어 보이지만 HTML 속성에는 차이가 있다.
 
 | GFM 기준 렌더링 | Sohjae 렌더링 |
 | --- | --- |
