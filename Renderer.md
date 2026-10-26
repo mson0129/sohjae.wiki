@@ -2,7 +2,7 @@
 
 파일 브라우저의 Markdown 미리보기처럼 편집 기능이 필요 없는 호스트는 렌더러 전용 WASM을 사용한다. `sohjae_render.wasm`은 파서·HTML 렌더링·문자 참조·코드 색상 로직만 포함하며 편집 세션·history·CRDT·WebRTC를 포함하지 않는다. 에디터는 기존 `sohjae_editor.wasm`을 계속 사용하며 렌더러 WASM을 추가 다운로드하지 않는다. 두 바이너리는 같은 Rust 파서/렌더러 소스를 각각 컴파일하므로 문법 규칙이 갈라지지 않는다.
 
-`create_renderer`와 반환 객체의 `render`·`destroy`는 안정 API v1이다. [안정성 및 호환성 정책](API-Stability)을 따른다. HTML의 정확한 문자열·내부 DOM 구조는 안정 계약에 포함하지 않는다.
+`create_renderer`와 반환 객체의 `render`·`destroy`는 안정 API v1이다. [안정성 및 호환성 정책](api-stability.md)을 따른다. HTML의 정확한 문자열·내부 DOM 구조는 안정 계약에 포함하지 않는다.
 
 ## 빌드와 배포
 
@@ -33,9 +33,9 @@ node scripts/check_renderer.mjs
 
 ## 출력과 범위
 
-기존 `markdown::render(source, true)`와 동일한 HTML을 반환한다. 원본 좌표 section/span도 유지하며 체크박스는 disabled다. 편집 UI, contenteditable 호스트, 커서 및 undo 상태를 만들지 않는다. 허용 HTML/속성/URL 정책도 편집기와 동일하며 임의 원본 HTML을 직접 삽입하지 않는다. 외부 이미지·링크는 호스트 정책으로 추가 제어할 수 있다.
+공통 파서의 읽기용 결과에서 편집 좌표용 section·텍스트 span·이미지 래퍼와 편집 메타데이터를 제거한 HTML을 반환한다. 강조는 `<b>`, 하이라이트는 `<mark>`로 출력한다. 일반 제목의 자동 ID는 생략하며 명시한 제목 ID와 문서 내부 링크가 참조하는 ID는 유지한다. 코드 색상·언어 정보, 표 정렬·스크롤, 각주와 알림 등 의미나 표시 기능에 필요한 요소는 보존하며 체크박스는 disabled다. 편집 UI, contenteditable 호스트, 커서 및 undo 상태를 만들지 않는다. 허용 HTML/속성/URL 정책도 편집기와 동일하며 임의 원본 HTML을 직접 삽입하지 않는다. 외부 이미지·링크는 호스트 정책으로 추가 제어할 수 있다.
 
-문법 지원 범위는 기존 파서와 동일하다. 하이라이트·표·각주 등은 지원하지만 Markdown 위/아래 첨자는 제외한다. 현재 672개 구조 비교 중 585개 일치·87개 불일치다. 87개는 렌더러의 확장 또는 정책상 차이로 전체 GFM과의 차이가 있다. 렌더러 분리 검사는 672개 출력이 기존 읽기 렌더링과 동일한지 확인하며, GFM 672개 합격을 뜻하지 않는다.
+문법 지원 범위는 기존 파서와 동일하다. 하이라이트·표·각주 등은 지원하지만 Markdown 위/아래 첨자는 제외한다. 현재 672개 구조 비교 중 585개 일치·87개 불일치다. 87개는 렌더러의 확장 또는 정책상 차이로 전체 GFM과의 차이가 있다. 렌더러 분리 검사는 편집 전용 래퍼·속성과 강조 태그 차이를 제외한 672개 출력의 의미가 기존 읽기 렌더링과 같은지 확인하며, GFM 672개 합격을 뜻하지 않는다.
 
 ## 렌더러 ABI v1
 
@@ -51,8 +51,8 @@ exports: memory, renderer_abi_version, renderer_reserve_input, renderer_render, 
 
 Cargo 기본 feature는 editor다. renderer는 `--no-default-features --features renderer --lib`로 별도 빌드하며 editor와 동시에 활성화하지 않는다. 별도 target/renderer 디렉터리를 사용해 기존 에디터 산출물을 덮어쓰지 않는다.
 
-최신 컨테이너·delimiter/link 구현과 불일치 분류는 [GFM 보강 기록](GFM-Conformance)을 따른다.
+최신 컨테이너·delimiter/link 구현과 불일치 분류는 [GFM 보강 기록](gfm-conformance.md)을 따른다.
 
 ## Classic-script constructor
 
-Load `sohjae-renderer.js`, then call `new SeojaeRenderer({ selector: '#preview' })` to render the matched div's `textContent` as Markdown. `SohjaeRenderer` is an alias. Await `renderer.ready` before calling `render(markdown)` or `get_markdown()`. `destroy()` restores the latest Markdown text. CSS and renderer WASM load automatically beside the entry script; editor and collaboration modules are not loaded. See [quick start](Quick-Start).
+Load `sohjae-renderer.js`, then call `new SeojaeRenderer({ selector: '#preview' })` to render the matched div's `textContent` as Markdown. `SohjaeRenderer` is an alias. Await `renderer.ready` before calling `render(markdown)` or `get_markdown()`. `destroy()` restores the latest Markdown text. CSS and renderer WASM load automatically beside the entry script; editor and collaboration modules are not loaded. See [quick start](quick-start.md).
