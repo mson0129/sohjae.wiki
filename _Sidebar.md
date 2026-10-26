@@ -22,3 +22,5 @@
 - [API 안정성](API-Stability)
 - [단일 사용자 API](Single-User-API)
 - [협업 프로토콜](Collaboration-Protocol)
+
+- [리치 HTML 직접 편집](Native-Rich-Editing)

@@ -43,3 +43,8 @@ python3 scripts/serve.py --port 8080
 
 
 기준: [소스 커밋 0edd7b2](https://github.com/mson0129/sohjae/commit/0edd7b297ad362c4c681c00fb274fc035ea0cd1a).
+
+
+## 리치 입력 경로 전환
+
+리치 모드는 HTML 직접 편집 경로로 변경했습니다. 이전 좌표 기반 동작에 관한 설명은 하이브리드·원본 경로에 해당합니다. [현재 동작과 협업 제한](Native-Rich-Editing)을 참고하세요.
