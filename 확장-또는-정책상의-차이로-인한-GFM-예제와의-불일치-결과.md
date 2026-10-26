@@ -2,6 +2,8 @@
 
 2026-10-23: 동일 비교에서 **585/672 일치, 87개 불일치**다. 아래는 자동 진단 분류와 별도로 원문·기대·실제 출력을 검토한 잔여 예제 목록이다. 합격 예제로 면제하거나 비교를 완화하지 않는다. 각 항목은 적어도 하나의 유지 중인 정책/확장 차이가 있다는 기록이며, 정책을 변경하면 자동으로 모두 통과한다거나 잠재적인 혼합 파싱 문제가 전혀 없다는 보장은 아니다.
 
+<a id="policy-summary"></a>
+
 | 유지하는 동작 | 건수 | 예제 ID | 근거 |
 | --- | ---: | --- | --- |
 | Front Matter 확장 우선순위 | 2 | [66](#example-66), [68](#example-68) | 문서 첫 --- 쌍을 Front Matter로 처리한다. |
@@ -61,7 +63,7 @@ Sohjae 출력 HTML
 
 </details>
 
-[분류표로 돌아가기](#확장-또는-정책상의-차이로-인한-GFM-예제와의-불일치-결과)
+[분류표로 돌아가기](#policy-summary)
 
 <a id="example-68"></a>
 
@@ -92,7 +94,7 @@ Sohjae 출력 HTML
 
 </details>
 
-[분류표로 돌아가기](#확장-또는-정책상의-차이로-인한-GFM-예제와의-불일치-결과)
+[분류표로 돌아가기](#policy-summary)
 
 <a id="example-118"></a>
 
@@ -138,7 +140,7 @@ _world_.
 
 </details>
 
-[분류표로 돌아가기](#확장-또는-정책상의-차이로-인한-GFM-예제와의-불일치-결과)
+[분류표로 돌아가기](#policy-summary)
 
 <a id="example-119"></a>
 
@@ -188,7 +190,7 @@ Sohjae 출력 HTML
 
 </details>
 
-[분류표로 돌아가기](#확장-또는-정책상의-차이로-인한-GFM-예제와의-불일치-결과)
+[분류표로 돌아가기](#policy-summary)
 
 <a id="example-120"></a>
 
@@ -222,7 +224,7 @@ Sohjae 출력 HTML
 
 </details>
 
-[분류표로 돌아가기](#확장-또는-정책상의-차이로-인한-GFM-예제와의-불일치-결과)
+[분류표로 돌아가기](#policy-summary)
 
 <a id="example-121"></a>
 
@@ -253,7 +255,7 @@ Sohjae 출력 HTML
 
 </details>
 
-[분류표로 돌아가기](#확장-또는-정책상의-차이로-인한-GFM-예제와의-불일치-결과)
+[분류표로 돌아가기](#policy-summary)
 
 <a id="example-122"></a>
 
@@ -292,7 +294,7 @@ Sohjae 출력 HTML
 
 </details>
 
-[분류표로 돌아가기](#확장-또는-정책상의-차이로-인한-GFM-예제와의-불일치-결과)
+[분류표로 돌아가기](#policy-summary)
 
 <a id="example-123"></a>
 
@@ -327,7 +329,7 @@ Sohjae 출력 HTML
 
 </details>
 
-[분류표로 돌아가기](#확장-또는-정책상의-차이로-인한-GFM-예제와의-불일치-결과)
+[분류표로 돌아가기](#policy-summary)
 
 <a id="example-124"></a>
 
@@ -362,7 +364,7 @@ Sohjae 출력 HTML
 
 </details>
 
-[분류표로 돌아가기](#확장-또는-정책상의-차이로-인한-GFM-예제와의-불일치-결과)
+[분류표로 돌아가기](#policy-summary)
 
 <a id="example-125"></a>
 
@@ -396,7 +398,7 @@ Sohjae 출력 HTML
 
 </details>
 
-[분류표로 돌아가기](#확장-또는-정책상의-차이로-인한-GFM-예제와의-불일치-결과)
+[분류표로 돌아가기](#policy-summary)
 
 <a id="example-126"></a>
 
@@ -428,7 +430,7 @@ Sohjae 출력 HTML
 
 </details>
 
-[분류표로 돌아가기](#확장-또는-정책상의-차이로-인한-GFM-예제와의-불일치-결과)
+[분류표로 돌아가기](#policy-summary)
 
 <a id="example-127"></a>
 
@@ -460,7 +462,7 @@ Sohjae 출력 HTML
 
 </details>
 
-[분류표로 돌아가기](#확장-또는-정책상의-차이로-인한-GFM-예제와의-불일치-결과)
+[분류표로 돌아가기](#policy-summary)
 
 <a id="example-128"></a>
 
@@ -492,7 +494,7 @@ Sohjae 출력 HTML
 
 </details>
 
-[분류표로 돌아가기](#확장-또는-정책상의-차이로-인한-GFM-예제와의-불일치-결과)
+[분류표로 돌아가기](#policy-summary)
 
 <a id="example-129"></a>
 
@@ -521,7 +523,7 @@ Sohjae 출력 HTML
 
 </details>
 
-[분류표로 돌아가기](#확장-또는-정책상의-차이로-인한-GFM-예제와의-불일치-결과)
+[분류표로 돌아가기](#policy-summary)
 
 <a id="example-130"></a>
 
@@ -556,7 +558,7 @@ foo
 
 </details>
 
-[분류표로 돌아가기](#확장-또는-정책상의-차이로-인한-GFM-예제와의-불일치-결과)
+[분류표로 돌아가기](#policy-summary)
 
 <a id="example-131"></a>
 
@@ -592,7 +594,7 @@ Sohjae 출력 HTML
 
 </details>
 
-[분류표로 돌아가기](#확장-또는-정책상의-차이로-인한-GFM-예제와의-불일치-결과)
+[분류표로 돌아가기](#policy-summary)
 
 <a id="example-132"></a>
 
@@ -628,7 +630,7 @@ Sohjae 출력 HTML
 
 </details>
 
-[분류표로 돌아가기](#확장-또는-정책상의-차이로-인한-GFM-예제와의-불일치-결과)
+[분류표로 돌아가기](#policy-summary)
 
 <a id="example-133"></a>
 
@@ -663,7 +665,7 @@ Sohjae 출력 HTML
 
 </details>
 
-[분류표로 돌아가기](#확장-또는-정책상의-차이로-인한-GFM-예제와의-불일치-결과)
+[분류표로 돌아가기](#policy-summary)
 
 <a id="example-134"></a>
 
@@ -698,7 +700,7 @@ Sohjae 출력 HTML
 
 </details>
 
-[분류표로 돌아가기](#확장-또는-정책상의-차이로-인한-GFM-예제와의-불일치-결과)
+[분류표로 돌아가기](#policy-summary)
 
 <a id="example-136"></a>
 
@@ -733,7 +735,7 @@ Sohjae 출력 HTML
 
 </details>
 
-[분류표로 돌아가기](#확장-또는-정책상의-차이로-인한-GFM-예제와의-불일치-결과)
+[분류표로 돌아가기](#policy-summary)
 
 <a id="example-137"></a>
 
@@ -772,7 +774,7 @@ Sohjae 출력 HTML
 
 </details>
 
-[분류표로 돌아가기](#확장-또는-정책상의-차이로-인한-GFM-예제와의-불일치-결과)
+[분류표로 돌아가기](#policy-summary)
 
 <a id="example-138"></a>
 
@@ -801,7 +803,7 @@ Sohjae 출력 HTML
 
 </details>
 
-[분류표로 돌아가기](#확장-또는-정책상의-차이로-인한-GFM-예제와의-불일치-결과)
+[분류표로 돌아가기](#policy-summary)
 
 <a id="example-139"></a>
 
@@ -847,7 +849,7 @@ main = print $ parseTags tags
 
 </details>
 
-[분류표로 돌아가기](#확장-또는-정책상의-차이로-인한-GFM-예제와의-불일치-결과)
+[분류표로 돌아가기](#policy-summary)
 
 <a id="example-140"></a>
 
@@ -890,7 +892,7 @@ document.getElementById(&amp;quot;demo&amp;quot;).innerHTML = &amp;quot;Hello Ja
 
 </details>
 
-[분류표로 돌아가기](#확장-또는-정책상의-차이로-인한-GFM-예제와의-불일치-결과)
+[분류표로 돌아가기](#policy-summary)
 
 <a id="example-141"></a>
 
@@ -933,7 +935,7 @@ Sohjae 출력 HTML
 
 </details>
 
-[분류표로 돌아가기](#확장-또는-정책상의-차이로-인한-GFM-예제와의-불일치-결과)
+[분류표로 돌아가기](#policy-summary)
 
 <a id="example-142"></a>
 
@@ -969,7 +971,7 @@ Sohjae 출력 HTML
 
 </details>
 
-[분류표로 돌아가기](#확장-또는-정책상의-차이로-인한-GFM-예제와의-불일치-결과)
+[분류표로 돌아가기](#policy-summary)
 
 <a id="example-143"></a>
 
@@ -1005,7 +1007,7 @@ Sohjae 출력 HTML
 
 </details>
 
-[분류표로 돌아가기](#확장-또는-정책상의-차이로-인한-GFM-예제와의-불일치-결과)
+[분류표로 돌아가기](#policy-summary)
 
 <a id="example-144"></a>
 
@@ -1042,7 +1044,7 @@ Sohjae 출력 HTML
 
 </details>
 
-[분류표로 돌아가기](#확장-또는-정책상의-차이로-인한-GFM-예제와의-불일치-결과)
+[분류표로 돌아가기](#policy-summary)
 
 <a id="example-145"></a>
 
@@ -1073,7 +1075,7 @@ Sohjae 출력 HTML
 
 </details>
 
-[분류표로 돌아가기](#확장-또는-정책상의-차이로-인한-GFM-예제와의-불일치-결과)
+[분류표로 돌아가기](#policy-summary)
 
 <a id="example-146"></a>
 
@@ -1105,7 +1107,7 @@ Sohjae 출력 HTML
 
 </details>
 
-[분류표로 돌아가기](#확장-또는-정책상의-차이로-인한-GFM-예제와의-불일치-결과)
+[분류표로 돌아가기](#policy-summary)
 
 <a id="example-147"></a>
 
@@ -1140,7 +1142,7 @@ foo
 
 </details>
 
-[분류표로 돌아가기](#확장-또는-정책상의-차이로-인한-GFM-예제와의-불일치-결과)
+[분류표로 돌아가기](#policy-summary)
 
 <a id="example-149"></a>
 
@@ -1180,7 +1182,7 @@ Sohjae 출력 HTML
 
 </details>
 
-[분류표로 돌아가기](#확장-또는-정책상의-차이로-인한-GFM-예제와의-불일치-결과)
+[분류표로 돌아가기](#policy-summary)
 
 <a id="example-150"></a>
 
@@ -1209,7 +1211,7 @@ Sohjae 출력 HTML
 
 </details>
 
-[분류표로 돌아가기](#확장-또는-정책상의-차이로-인한-GFM-예제와의-불일치-결과)
+[분류표로 돌아가기](#policy-summary)
 
 <a id="example-151"></a>
 
@@ -1270,7 +1272,7 @@ Sohjae 출력 HTML
 
 </details>
 
-[분류표로 돌아가기](#확장-또는-정책상의-차이로-인한-GFM-예제와의-불일치-결과)
+[분류표로 돌아가기](#policy-summary)
 
 <a id="example-153"></a>
 
@@ -1304,7 +1306,7 @@ Sohjae 출력 HTML
 
 </details>
 
-[분류표로 돌아가기](#확장-또는-정책상의-차이로-인한-GFM-예제와의-불일치-결과)
+[분류표로 돌아가기](#policy-summary)
 
 <a id="example-154"></a>
 
@@ -1341,7 +1343,7 @@ bar
 
 </details>
 
-[분류표로 돌아가기](#확장-또는-정책상의-차이로-인한-GFM-예제와의-불일치-결과)
+[분류표로 돌아가기](#policy-summary)
 
 <a id="example-155"></a>
 
@@ -1378,7 +1380,7 @@ bar
 
 </details>
 
-[분류표로 돌아가기](#확장-또는-정책상의-차이로-인한-GFM-예제와의-불일치-결과)
+[분류표로 돌아가기](#policy-summary)
 
 <a id="example-156"></a>
 
@@ -1413,7 +1415,7 @@ Sohjae 출력 HTML
 
 </details>
 
-[분류표로 돌아가기](#확장-또는-정책상의-차이로-인한-GFM-예제와의-불일치-결과)
+[분류표로 돌아가기](#policy-summary)
 
 <a id="example-157"></a>
 
@@ -1452,7 +1454,7 @@ Sohjae 출력 HTML
 
 </details>
 
-[분류표로 돌아가기](#확장-또는-정책상의-차이로-인한-GFM-예제와의-불일치-결과)
+[분류표로 돌아가기](#policy-summary)
 
 <a id="example-158"></a>
 
@@ -1487,7 +1489,7 @@ Sohjae 출력 HTML
 
 </details>
 
-[분류표로 돌아가기](#확장-또는-정책상의-차이로-인한-GFM-예제와의-불일치-결과)
+[분류표로 돌아가기](#policy-summary)
 
 <a id="example-159"></a>
 
@@ -1542,7 +1544,7 @@ Hi
 
 </details>
 
-[분류표로 돌아가기](#확장-또는-정책상의-차이로-인한-GFM-예제와의-불일치-결과)
+[분류표로 돌아가기](#policy-summary)
 
 <a id="example-160"></a>
 
@@ -1598,7 +1600,7 @@ Sohjae 출력 HTML
 
 </details>
 
-[분류표로 돌아가기](#확장-또는-정책상의-차이로-인한-GFM-예제와의-불일치-결과)
+[분류표로 돌아가기](#policy-summary)
 
 <a id="example-170"></a>
 
@@ -1630,7 +1632,7 @@ Sohjae 출력 HTML
 
 </details>
 
-[분류표로 돌아가기](#확장-또는-정책상의-차이로-인한-GFM-예제와의-불일치-결과)
+[분류표로 돌아가기](#policy-summary)
 
 <a id="example-171"></a>
 
@@ -1661,7 +1663,7 @@ Sohjae 출력 HTML
 
 </details>
 
-[분류표로 돌아가기](#확장-또는-정책상의-차이로-인한-GFM-예제와의-불일치-결과)
+[분류표로 돌아가기](#policy-summary)
 
 <a id="example-316"></a>
 
@@ -1690,7 +1692,7 @@ Sohjae 출력 HTML
 
 </details>
 
-[분류표로 돌아가기](#확장-또는-정책상의-차이로-인한-GFM-예제와의-불일치-결과)
+[분류표로 돌아가기](#policy-summary)
 
 <a id="example-317"></a>
 
@@ -1720,7 +1722,7 @@ Sohjae 출력 HTML
 
 </details>
 
-[분류표로 돌아가기](#확장-또는-정책상의-차이로-인한-GFM-예제와의-불일치-결과)
+[분류표로 돌아가기](#policy-summary)
 
 <a id="example-327"></a>
 
@@ -1750,7 +1752,7 @@ Sohjae 출력 HTML
 
 </details>
 
-[분류표로 돌아가기](#확장-또는-정책상의-차이로-인한-GFM-예제와의-불일치-결과)
+[분류표로 돌아가기](#policy-summary)
 
 <a id="example-354"></a>
 
@@ -1779,7 +1781,7 @@ Sohjae 출력 HTML
 
 </details>
 
-[분류표로 돌아가기](#확장-또는-정책상의-차이로-인한-GFM-예제와의-불일치-결과)
+[분류표로 돌아가기](#policy-summary)
 
 <a id="example-485"></a>
 
@@ -1808,7 +1810,7 @@ Sohjae 출력 HTML
 
 </details>
 
-[분류표로 돌아가기](#확장-또는-정책상의-차이로-인한-GFM-예제와의-불일치-결과)
+[분류표로 돌아가기](#policy-summary)
 
 <a id="example-486"></a>
 
@@ -1837,7 +1839,7 @@ Sohjae 출력 HTML
 
 </details>
 
-[분류표로 돌아가기](#확장-또는-정책상의-차이로-인한-GFM-예제와의-불일치-결과)
+[분류표로 돌아가기](#policy-summary)
 
 <a id="example-500"></a>
 
@@ -1869,7 +1871,7 @@ Sohjae 출력 HTML
 
 </details>
 
-[분류표로 돌아가기](#확장-또는-정책상의-차이로-인한-GFM-예제와의-불일치-결과)
+[분류표로 돌아가기](#policy-summary)
 
 <a id="example-503"></a>
 
@@ -1904,7 +1906,7 @@ Sohjae 출력 HTML
 
 </details>
 
-[분류표로 돌아가기](#확장-또는-정책상의-차이로-인한-GFM-예제와의-불일치-결과)
+[분류표로 돌아가기](#policy-summary)
 
 <a id="example-508"></a>
 
@@ -1933,7 +1935,7 @@ Sohjae 출력 HTML
 
 </details>
 
-[분류표로 돌아가기](#확장-또는-정책상의-차이로-인한-GFM-예제와의-불일치-결과)
+[분류표로 돌아가기](#policy-summary)
 
 <a id="example-510"></a>
 
@@ -1962,7 +1964,7 @@ Sohjae 출력 HTML
 
 </details>
 
-[분류표로 돌아가기](#확장-또는-정책상의-차이로-인한-GFM-예제와의-불일치-결과)
+[분류표로 돌아가기](#policy-summary)
 
 <a id="example-532"></a>
 
@@ -1991,7 +1993,7 @@ Sohjae 출력 HTML
 
 </details>
 
-[분류표로 돌아가기](#확장-또는-정책상의-차이로-인한-GFM-예제와의-불일치-결과)
+[분류표로 돌아가기](#policy-summary)
 
 <a id="example-544"></a>
 
@@ -2022,7 +2024,7 @@ Sohjae 출력 HTML
 
 </details>
 
-[분류표로 돌아가기](#확장-또는-정책상의-차이로-인한-GFM-예제와의-불일치-결과)
+[분류표로 돌아가기](#policy-summary)
 
 <a id="example-604"></a>
 
@@ -2051,7 +2053,7 @@ Sohjae 출력 HTML
 
 </details>
 
-[분류표로 돌아가기](#확장-또는-정책상의-차이로-인한-GFM-예제와의-불일치-결과)
+[분류표로 돌아가기](#policy-summary)
 
 <a id="example-606"></a>
 
@@ -2080,7 +2082,7 @@ Sohjae 출력 HTML
 
 </details>
 
-[분류표로 돌아가기](#확장-또는-정책상의-차이로-인한-GFM-예제와의-불일치-결과)
+[분류표로 돌아가기](#policy-summary)
 
 <a id="example-607"></a>
 
@@ -2109,7 +2111,7 @@ Sohjae 출력 HTML
 
 </details>
 
-[분류표로 돌아가기](#확장-또는-정책상의-차이로-인한-GFM-예제와의-불일치-결과)
+[분류표로 돌아가기](#policy-summary)
 
 <a id="example-609"></a>
 
@@ -2138,7 +2140,7 @@ Sohjae 출력 HTML
 
 </details>
 
-[분류표로 돌아가기](#확장-또는-정책상의-차이로-인한-GFM-예제와의-불일치-결과)
+[분류표로 돌아가기](#policy-summary)
 
 <a id="example-610"></a>
 
@@ -2167,7 +2169,7 @@ Sohjae 출력 HTML
 
 </details>
 
-[분류표로 돌아가기](#확장-또는-정책상의-차이로-인한-GFM-예제와의-불일치-결과)
+[분류표로 돌아가기](#policy-summary)
 
 <a id="example-611"></a>
 
@@ -2196,7 +2198,7 @@ Sohjae 출력 HTML
 
 </details>
 
-[분류표로 돌아가기](#확장-또는-정책상의-차이로-인한-GFM-예제와의-불일치-결과)
+[분류표로 돌아가기](#policy-summary)
 
 <a id="example-616"></a>
 
@@ -2225,7 +2227,7 @@ Sohjae 출력 HTML
 
 </details>
 
-[분류표로 돌아가기](#확장-또는-정책상의-차이로-인한-GFM-예제와의-불일치-결과)
+[분류표로 돌아가기](#policy-summary)
 
 <a id="example-619"></a>
 
@@ -2254,7 +2256,7 @@ Sohjae 출력 HTML
 
 </details>
 
-[분류표로 돌아가기](#확장-또는-정책상의-차이로-인한-GFM-예제와의-불일치-결과)
+[분류표로 돌아가기](#policy-summary)
 
 <a id="example-620"></a>
 
@@ -2283,7 +2285,7 @@ Sohjae 출력 HTML
 
 </details>
 
-[분류표로 돌아가기](#확장-또는-정책상의-차이로-인한-GFM-예제와의-불일치-결과)
+[분류표로 돌아가기](#policy-summary)
 
 <a id="example-621"></a>
 
@@ -2312,7 +2314,7 @@ Sohjae 출력 HTML
 
 </details>
 
-[분류표로 돌아가기](#확장-또는-정책상의-차이로-인한-GFM-예제와의-불일치-결과)
+[분류표로 돌아가기](#policy-summary)
 
 <a id="example-622"></a>
 
@@ -2341,7 +2343,7 @@ Sohjae 출력 HTML
 
 </details>
 
-[분류표로 돌아가기](#확장-또는-정책상의-차이로-인한-GFM-예제와의-불일치-결과)
+[분류표로 돌아가기](#policy-summary)
 
 <a id="example-623"></a>
 
@@ -2373,7 +2375,7 @@ Sohjae 출력 HTML
 
 </details>
 
-[분류표로 돌아가기](#확장-또는-정책상의-차이로-인한-GFM-예제와의-불일치-결과)
+[분류표로 돌아가기](#policy-summary)
 
 <a id="example-624"></a>
 
@@ -2411,7 +2413,7 @@ Sohjae 출력 HTML
 
 </details>
 
-[분류표로 돌아가기](#확장-또는-정책상의-차이로-인한-GFM-예제와의-불일치-결과)
+[분류표로 돌아가기](#policy-summary)
 
 <a id="example-625"></a>
 
@@ -2440,7 +2442,7 @@ Sohjae 출력 HTML
 
 </details>
 
-[분류표로 돌아가기](#확장-또는-정책상의-차이로-인한-GFM-예제와의-불일치-결과)
+[분류표로 돌아가기](#policy-summary)
 
 <a id="example-626"></a>
 
@@ -2472,7 +2474,7 @@ Sohjae 출력 HTML
 
 </details>
 
-[분류표로 돌아가기](#확장-또는-정책상의-차이로-인한-GFM-예제와의-불일치-결과)
+[분류표로 돌아가기](#policy-summary)
 
 <a id="example-627"></a>
 
@@ -2501,7 +2503,7 @@ Sohjae 출력 HTML
 
 </details>
 
-[분류표로 돌아가기](#확장-또는-정책상의-차이로-인한-GFM-예제와의-불일치-결과)
+[분류표로 돌아가기](#policy-summary)
 
 <a id="example-628"></a>
 
@@ -2536,7 +2538,7 @@ Sohjae 출력 HTML
 
 </details>
 
-[분류표로 돌아가기](#확장-또는-정책상의-차이로-인한-GFM-예제와의-불일치-결과)
+[분류표로 돌아가기](#policy-summary)
 
 <a id="example-632"></a>
 
@@ -2565,7 +2567,7 @@ Sohjae 출력 HTML
 
 </details>
 
-[분류표로 돌아가기](#확장-또는-정책상의-차이로-인한-GFM-예제와의-불일치-결과)
+[분류표로 돌아가기](#policy-summary)
 
 <a id="example-633"></a>
 
@@ -2594,7 +2596,7 @@ Sohjae 출력 HTML
 
 </details>
 
-[분류표로 돌아가기](#확장-또는-정책상의-차이로-인한-GFM-예제와의-불일치-결과)
+[분류표로 돌아가기](#policy-summary)
 
 <a id="example-634"></a>
 
@@ -2626,7 +2628,7 @@ Sohjae 출력 HTML
 
 </details>
 
-[분류표로 돌아가기](#확장-또는-정책상의-차이로-인한-GFM-예제와의-불일치-결과)
+[분류표로 돌아가기](#policy-summary)
 
 <a id="example-636"></a>
 
@@ -2655,7 +2657,7 @@ Sohjae 출력 HTML
 
 </details>
 
-[분류표로 돌아가기](#확장-또는-정책상의-차이로-인한-GFM-예제와의-불일치-결과)
+[분류표로 돌아가기](#policy-summary)
 
 <a id="example-642"></a>
 
@@ -2684,7 +2686,7 @@ Sohjae 출력 HTML
 
 </details>
 
-[분류표로 돌아가기](#확장-또는-정책상의-차이로-인한-GFM-예제와의-불일치-결과)
+[분류표로 돌아가기](#policy-summary)
 
 <a id="example-645"></a>
 
@@ -2716,7 +2718,7 @@ Sohjae 출력 HTML
 
 </details>
 
-[분류표로 돌아가기](#확장-또는-정책상의-차이로-인한-GFM-예제와의-불일치-결과)
+[분류표로 돌아가기](#policy-summary)
 
 <a id="example-646"></a>
 
@@ -2745,7 +2747,7 @@ Sohjae 출력 HTML
 
 </details>
 
-[분류표로 돌아가기](#확장-또는-정책상의-차이로-인한-GFM-예제와의-불일치-결과)
+[분류표로 돌아가기](#policy-summary)
 
 <a id="example-647"></a>
 
@@ -2774,7 +2776,7 @@ Sohjae 출력 HTML
 
 </details>
 
-[분류표로 돌아가기](#확장-또는-정책상의-차이로-인한-GFM-예제와의-불일치-결과)
+[분류표로 돌아가기](#policy-summary)
 
 <a id="example-648"></a>
 
@@ -2803,7 +2805,7 @@ Sohjae 출력 HTML
 
 </details>
 
-[분류표로 돌아가기](#확장-또는-정책상의-차이로-인한-GFM-예제와의-불일치-결과)
+[분류표로 돌아가기](#policy-summary)
 
 <a id="example-649"></a>
 
@@ -2832,7 +2834,7 @@ Sohjae 출력 HTML
 
 </details>
 
-[분류표로 돌아가기](#확장-또는-정책상의-차이로-인한-GFM-예제와의-불일치-결과)
+[분류표로 돌아가기](#policy-summary)
 
 <a id="example-650"></a>
 
@@ -2861,7 +2863,7 @@ Sohjae 출력 HTML
 
 </details>
 
-[분류표로 돌아가기](#확장-또는-정책상의-차이로-인한-GFM-예제와의-불일치-결과)
+[분류표로 돌아가기](#policy-summary)
 
 <a id="example-652"></a>
 
@@ -2899,7 +2901,7 @@ Sohjae 출력 HTML
 
 </details>
 
-[분류표로 돌아가기](#확장-또는-정책상의-차이로-인한-GFM-예제와의-불일치-결과)
+[분류표로 돌아가기](#policy-summary)
 
 <a id="example-662"></a>
 
@@ -2928,7 +2930,7 @@ Sohjae 출력 HTML
 
 </details>
 
-[분류표로 돌아가기](#확장-또는-정책상의-차이로-인한-GFM-예제와의-불일치-결과)
+[분류표로 돌아가기](#policy-summary)
 
 <a id="example-663"></a>
 
@@ -2959,4 +2961,4 @@ Sohjae 출력 HTML
 
 </details>
 
-[분류표로 돌아가기](#확장-또는-정책상의-차이로-인한-GFM-예제와의-불일치-결과)
+[분류표로 돌아가기](#policy-summary)
