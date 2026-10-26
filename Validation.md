@@ -108,3 +108,7 @@ Rust 70개(안정 ID 이동·동시 이동/삽입/삭제 수렴·잘못된/비�
 ### Optional classic collaboration and renderer constructors
 
 The classic entry contract harness passes 20 tests, including constructor readiness/cancellation, form integration, absence of collaboration runtime requests in ordinary editors, plugin replica synchronization and ownership, transport teardown, and div renderer update/destroy/reinitialization. Strict TypeScript checks and full package build pass. GFM audit remains 585/672 with the existing 87 documented policy mismatches; no parser changes in this update.
+
+### 줄·문단 바꿈 표시 보정 (2026-10-26)
+
+줄 바꿈 `↓`·문단 끝 `↵` 표시 및 빈 문단의 동일 행 배치를 검증했습니다. 단일 사용자 브라우저 검사 41개와 공유 리치·원본 검사 22개가 통과했으며 배포 예제도 재생성·검증했습니다.
