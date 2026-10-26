@@ -42,3 +42,7 @@ Wiki는 사용 안내이며, 세부 구현 계약은 저장소의 코드·테스
 - [빠른 시작](Quick-Start): 생성자, 선택적 협업 플러그인, div 렌더러.
 - [API 안정성](API-Stability), [단일 사용자 API](Single-User-API), [협업 프로토콜](Collaboration-Protocol).
 - 렌더러·편집기·협업 WASM을 별도 배포하며, 협업 플러그인을 선택한 경우에만 협업 런타임을 로드합니다.
+
+## 온라인 데모
+
+[GitHub Pages 데모](https://mson0129.github.io/sohjae/)에서 렌더러·편집기·같은 페이지 내 협업 예제를 실행할 수 있습니다. main 푸시 시 GitHub Actions가 examples/를 검증하고 자동 배포합니다.

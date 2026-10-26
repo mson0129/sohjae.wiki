@@ -40,3 +40,7 @@ python3 scripts/serve.py --port 8080
 ## 간편 생성자와 예제
 
 [빠른 시작](Quick-Start)에서 `new Sohjae`, `plugins: ['collaboration']`, `new SeojaeRenderer` 사용법을 확인할 수 있습니다. `examples/sohjae_renderer`, `examples/sohjae_editor`, `examples/sohjae_collaborator`는 각각 실행 가능한 index.html과 WASM을 포함합니다.
+
+## 설치 없이 실행
+
+[공개 데모](https://mson0129.github.io/sohjae/)에서 렌더러, 단일 사용자 편집기, 협업 편집기를 실행할 수 있습니다. 협업 데모는 같은 페이지의 두 참가자를 연결하며, 다른 기기 간 연결에는 호스트의 시그널링·인증·ICE 설정이 필요합니다.
