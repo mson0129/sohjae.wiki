@@ -1,21 +1,37 @@
-# 리치 모드 HTML 직접 편집
+# Native rich editing
 
-리치 모드만 브라우저의 contenteditable 기반 의미론적 HTML 직접 편집 경로로 전환했습니다. 하이브리드·Markdown·원본 모드는 기존 원문 보존 경로를 사용합니다.
+`mode: 'rich'` edits semantic HTML through the browser's contenteditable input path. Hybrid, Markdown and source views retain the source-preserving editing path. Rich mode does not reveal Markdown delimiters around the caret.
 
-- 좌표 추적용 section·텍스트 span을 제거하고 내부 DOM/원문 매핑을 사용합니다.
-- 문단 분할·병합, 인라인 서식, 제목 끝 Enter 후 새 문단 입력을 처리합니다.
-- 표는 thead > tr > th 및 tbody > tr > td로 통일합니다.
-- 중첩 표, 셀 병합, 셀을 가로지르는 삭제와 셀 내부 블록 구조는 차단합니다.
-- 붙여넣은 임의 스타일·속성을 제거하며, 지원하지 않는 원문 문법은 리치 편집 과정에서 정규화되거나 손실될 수 있습니다.
+The rich surface unwraps source-coordinate sections and text spans. Text positions are held in a private DOM/source map; semantic elements retain internal metadata for toolbar and table commands. Exported HTML contains neither coordinate metadata nor editing controls.
 
-## 협업
+## Markdown schema
 
-HTML 전체를 덮어쓰지 않고 직전 DOM과 달라진 원문 범위만 기존 텍스트 CRDT에 적용합니다. IME 입력은 안정적인 CRDT 위치를 사용합니다. 일반 입력 도중 원격 변경이 발생하면 해당 입력을 로컬 초안으로 보관하고 공유 문서를 다시 표시합니다. 초안은 get_pending_draft() 및 discard_pending_draft()로 확인·정리할 수 있습니다.
+Supported semantic elements include paragraphs, headings, strong/emphasis, deletion, highlight, inline/fenced code, links, images, breaks, lists/tasks, blockquotes, tables, definitions and disclosure blocks. Pasted styles and arbitrary attributes are removed. Unsupported wrappers are unwrapped; executable content is dropped. Rich editing may normalize or lose unsupported source syntax. Use hybrid or source mode when lexical preservation is required.
 
-텍스트 CRDT이므로 동일한 Markdown 구분자나 구조 경계의 동시 수정에서 의도한 문서 구조까지 보장하지 않습니다. WebRTC 네트워크 연결 조건과 STUN/TURN 요구 사항은 별개입니다.
+Tables use `thead > tr > th` and `tbody > tr > td`. Nested tables, merged cells, cross-cell deletion and block structures inside cells are rejected. Enter inside a cell inserts a line break. Table structure changes use the table tools.
 
-## 검증
+## Synchronization
 
-새 리치 DOM 검사 12개, 기존 일반 검사 65개, 공유 편집 검사 35개를 통과했습니다. 기존 좌표 기반 검사는 하이브리드·원본 경로에서 유지하며 리치 모드는 별도 DOM 입력 검사로 검증합니다. 실제 브라우저 키보드로 제목 끝 Enter 후 새 문단 입력 및 원본 동기화도 확인했습니다. 모바일·다른 OS/브라우저 실기기 전체 검증을 의미하지 않습니다.
+The editor serializes the changed DOM and compares it with a canonical baseline. Only the changed source range is applied to the existing text CRDT, rather than replacing the entire document. Composition uses stable CRDT capture positions. If the source changed during an ordinary native input transaction, the editor preserves that input as a local draft and renders the current shared document. `get_pending_draft()` and `discard_pending_draft()` expose that recovery state.
 
-[소스 커밋 884cc43](https://github.com/mson0129/sohjae/commit/884cc43) · [상세 설계](https://github.com/mson0129/sohjae/blob/main/docs/native-rich.md)
+This remains a text CRDT, not a semantic tree CRDT. Concurrent edits to the same Markdown delimiters or structural boundaries can still yield an unintended Markdown structure even when replicas converge. Native rich editing does not guarantee preservation of simultaneous structural intent. Network WebRTC connectivity still depends on signaling and suitable STUN/TURN configuration.
+
+## Validation
+
+`web/native-rich-tests.html` exercises native DOM edits, paragraph splitting/merging, inline formatting, heading Enter, table guards, source mapping, shared cell edits, concurrent composition and draft recovery. Existing source-coordinate tests run on hybrid/source views. Actual browser keyboard checks additionally cover heading Enter followed by typing into the new paragraph.
+
+## Paragraph Enter
+
+Rich and hybrid paragraph/heading input uses the same source insertion policy: no text before the caret inserts `&nbsp;\n\n`; text before and none after inserts `\n\n&nbsp;`; text on both sides inserts `\n\n`. Inline delimiters are kept outside paragraph boundaries, reopening a split format when necessary. Existing table-cell, code-block and list structural Enter behavior is retained. Selection replacement and IME composition retain their own input paths.
+
+## Block conversion control
+
+Rich/hybrid mode shows an external icon dropdown at the hovered top-level block's upper left. It converts between h1–h6, paragraph, fenced code, blockquote and details. Table/list interiors are excluded. Body content is retained; leaving code discards its language, leaving an alert discards the alert category, and leaving details discards its summary. New details blocks use the summary “제목”. Conversion to code keeps visible text and removes inline styling. The operation uses one source replacement with existing history/CRDT synchronization. A menu selection captured before a remote source change is rejected instead of applying stale offsets. Controls are excluded from editable content and HTML export.
+
+Empty rich paragraphs retain a UI-only BR to provide a native caret line. Element-offset selections on that paragraph or its placeholder resolve directly to the paragraph's original source range. IME capture replaces that placeholder entity range, rather than inserting at a serializer fallback position. The same captured range is used with shared CRDT composition so remote changes do not move the local text to the document end.
+
+When paragraph Enter inserts `&nbsp;\n\n` before the caret, the caret advances by the inserted UTF-8 length and follows the original paragraph downward. Repeated Enter in an existing NBSP paragraph therefore leaves the caret in the final empty paragraph immediately before the following content, rather than in the newly inserted paragraph above it.
+
+Rich table horizontal arrow navigation is handled by the native contenteditable surface. The source-based `cell_arrow` handler is reserved for the non-native surface: raw source cell edges do not describe wrapped visual lines or inline formatting. Arrow keys in rich mode do not invoke row insertion or `exit_table` document mutations. Tab retains the explicit next-cell/new-row behavior.
+
+Rich table Up/Down preserve the current column when crossing a cell boundary. Within multiline or wrapped cells, native visual-line movement runs first; at the first/last visual line the editor moves to the adjacent row in the same column. At the outer table edge it keeps the caret in place without inserting rows or paragraphs.
