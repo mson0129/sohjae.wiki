@@ -56,3 +56,5 @@ Cargo 기본 feature는 editor다. renderer는 `--no-default-features --features
 ## Classic-script constructor
 
 Load `sohjae-renderer.js`, then call `new SeojaeRenderer({ selector: '#preview' })` to render the matched div's `textContent` as Markdown. `SohjaeRenderer` is an alias. Await `renderer.ready` before calling `render(markdown)` or `get_markdown()`. `destroy()` restores the latest Markdown text. CSS and renderer WASM load automatically beside the entry script; editor and collaboration modules are not loaded. See [quick start](quick-start.md).
+
+- [문법별 HTML 태그 대응표](Markdown-HTML-Mapping)
