@@ -67,3 +67,8 @@ HTML 문자 참조는 길이 규칙을 검증한 숫자형과 세미콜론으로
 
 
 기준: [소스 커밋 0edd7b2](https://github.com/mson0129/sohjae/commit/0edd7b297ad362c4c681c00fb274fc035ea0cd1a).
+
+
+## 아래첨자·위첨자 확장
+
+`H~2~O` → `H<sub>2</sub>O`, `X^2^` → `X<sup>2</sup>`를 지원합니다. `~~취소선~~`는 유지하며 코드·이스케이프·각주와 구분합니다. 편집기에는 아래첨자·위첨자 도구가 추가되었습니다. [실제 HTML 예제](Markdown-HTML-Mapping#example-31)를 참고하세요.

@@ -58,3 +58,8 @@ Cargo 기본 feature는 editor다. renderer는 `--no-default-features --features
 Load `sohjae-renderer.js`, then call `new SeojaeRenderer({ selector: '#preview' })` to render the matched div's `textContent` as Markdown. `SohjaeRenderer` is an alias. Await `renderer.ready` before calling `render(markdown)` or `get_markdown()`. `destroy()` restores the latest Markdown text. CSS and renderer WASM load automatically beside the entry script; editor and collaboration modules are not loaded. See [quick start](quick-start.md).
 
 - [문법별 HTML 태그 대응표](Markdown-HTML-Mapping)
+
+
+## 아래첨자·위첨자 확장
+
+`H~2~O` → `H<sub>2</sub>O`, `X^2^` → `X<sup>2</sup>`를 지원합니다. `~~취소선~~`는 유지하며 코드·이스케이프·각주와 구분합니다. 편집기에는 아래첨자·위첨자 도구가 추가되었습니다. [실제 HTML 예제](Markdown-HTML-Mapping#example-31)를 참고하세요.
