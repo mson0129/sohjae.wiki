@@ -279,8 +279,8 @@ HTML:
 
 ~~~~html
 <blockquote>
-<p>인용문</p>
-<p>다음 문단</p>
+    <p>인용문</p>
+    <p>다음 문단</p>
 </blockquote>
 ~~~~
 
@@ -299,8 +299,8 @@ HTML:
 
 ~~~~html
 <ul>
-<li class="list_item">항목 A</li>
-<li class="list_item">항목 B</li>
+    <li class="list_item">항목 A</li>
+    <li class="list_item">항목 B</li>
 </ul>
 ~~~~
 
@@ -319,8 +319,8 @@ HTML:
 
 ~~~~html
 <ol start="3">
-<li class="list_item">항목 A</li>
-<li class="list_item">항목 B</li>
+    <li class="list_item">항목 A</li>
+    <li class="list_item">항목 B</li>
 </ol>
 ~~~~
 
@@ -339,11 +339,11 @@ HTML:
 
 ~~~~html
 <ul>
-<li class="list_item">상위
-<ul>
-<li class="list_item">하위</li>
-</ul>
-</li>
+    <li class="list_item">상위
+        <ul>
+            <li class="list_item">하위</li>
+        </ul>
+    </li>
 </ul>
 ~~~~
 
@@ -362,8 +362,8 @@ HTML:
 
 ~~~~html
 <ul>
-<li class="list_item"><input type="checkbox" aria-label="작업 완료" disabled> 미완료</li>
-<li class="list_item"><input type="checkbox" aria-label="작업 완료" checked disabled> 완료</li>
+    <li class="list_item"><input type="checkbox" aria-label="작업 완료" disabled> 미완료</li>
+    <li class="list_item"><input type="checkbox" aria-label="작업 완료" checked disabled> 완료</li>
 </ul>
 ~~~~
 
@@ -468,20 +468,20 @@ HTML:
 
 ~~~~html
 <table aria-label="표">
-<thead>
-<tr>
-<th scope="col" class="align_left" aria-label="1행 1열 머리글">왼쪽</th>
-<th scope="col" class="align_center" aria-label="1행 2열 머리글">가운데</th>
-<th scope="col" class="align_right" aria-label="1행 3열 머리글">오른쪽</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td class="align_left" aria-label="2행 1열">A</td>
-<td class="align_center" aria-label="2행 2열">B</td>
-<td class="align_right" aria-label="2행 3열">C</td>
-</tr>
-</tbody>
+    <thead>
+        <tr>
+            <th scope="col" class="align_left" aria-label="1행 1열 머리글">왼쪽</th>
+            <th scope="col" class="align_center" aria-label="1행 2열 머리글">가운데</th>
+            <th scope="col" class="align_right" aria-label="1행 3열 머리글">오른쪽</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td class="align_left" aria-label="2행 1열">A</td>
+            <td class="align_center" aria-label="2행 2열">B</td>
+            <td class="align_right" aria-label="2행 3열">C</td>
+        </tr>
+    </tbody>
 </table>
 ~~~~
 
@@ -538,8 +538,8 @@ HTML:
 
 ~~~~html
 <dl>
-<dt>용어</dt>
-<dd>정의</dd>
+    <dt>용어</dt>
+    <dd>정의</dd>
 </dl>
 ~~~~
 
@@ -557,7 +557,8 @@ HTML:
 HTML:
 
 ~~~~html
-<blockquote><span class="alert_label alert_note">NOTE</span><p>알림 내용</p>
+<blockquote><span class="alert_label alert_note">NOTE</span>
+    <p>알림 내용</p>
 </blockquote>
 ~~~~
 
@@ -580,12 +581,11 @@ HTML:
 
 ~~~~html
 <div>
-<details>
-<summary>제목</summary>
+    <details>
+        <summary>제목</summary>
 
 내용
-
-</details>
+    </details>
 </div>
 ~~~~
 
@@ -640,6 +640,7 @@ HTML:
 ## 해석 및 정책
 
 - 블록 요소 사이에는 개행 문자 `\n`을 포함합니다. 예를 들어 연속 제목은 `</h1>\n<h2>`로 반환합니다. 인라인 요소 사이에 개행을 추가하지 않으며 `pre` 내부의 원문 공백·개행은 보존합니다.
+- 중첩된 블록 요소는 깊이마다 공백 4칸으로 들여씁니다. 인라인 내용만 있는 블록은 같은 줄에 유지합니다. `pre` 안의 코드에는 들여쓰기를 추가하지 않습니다.
 
 - 굵게는 `b` 대신 의미론적 태그 `strong`을 사용합니다.
 - 여러 빈 줄은 문단 구분으로 처리하며 빈 줄 수만큼 `p`나 `br`을 추가하지 않습니다. 문단 안 일반 개행은 개행 텍스트로 유지하며 `br`을 추가하지 않습니다. 줄 끝 두 공백·역슬래시 또는 허용된 `<br>`를 사용하면 `br`로 출력합니다.
