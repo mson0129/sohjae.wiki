@@ -29,3 +29,5 @@
 
 - [편집 모드·단축키](Editing-Modes)
 - [브라우저 Markdown 저장](Local-Storage)
+
+- [탭 임시 저장](Session-Storage)
